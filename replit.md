@@ -169,9 +169,10 @@ Time-Fit TV is a full-stack web application that provides personalized TV show r
 - Modern, clean UI following the provided design patterns
 - Color scheme: soft blues, coral accents, navy, and cream backgrounds
 
-## Next Phase Features (Not Implemented)
-- PostgreSQL database for persistent user data
-- User watchlist and favorites functionality
-- Advanced filtering (genre, rating, year)
-- Recommendation history tracking
-- Personalized suggestions based on viewing patterns
+## Future Enhancements
+See `TODO.md` for a complete list of planned features and improvements, including:
+- Security hardening (HTTP-only cookies, rate limiting, CORS)
+- User watchlist and favorites
+- Advanced filtering and search
+- Performance optimizations and monitoring
+- UI/UX improvements and accessibility
