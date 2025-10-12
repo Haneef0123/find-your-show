@@ -4,6 +4,7 @@ from pydantic_settings import BaseSettings
 class Settings(BaseSettings):
     TRAKT_CLIENT_ID: str = os.getenv("TRAKT_CLIENT_ID", "")
     TRAKT_CLIENT_SECRET: str = os.getenv("TRAKT_CLIENT_SECRET", "")
+    FANART_API_KEY: str = os.getenv("FANART_API_KEY", "")
     JWT_SECRET_KEY: str = os.getenv("JWT_SECRET_KEY", "")
     JWT_ALGORITHM: str = "HS256"
     JWT_EXPIRATION_MINUTES: int = 1440
@@ -19,3 +20,6 @@ if not settings.JWT_SECRET_KEY:
     
 if not settings.TRAKT_CLIENT_ID or not settings.TRAKT_CLIENT_SECRET:
     raise ValueError("TRAKT_CLIENT_ID and TRAKT_CLIENT_SECRET must be set")
+
+if not settings.FANART_API_KEY:
+    raise ValueError("FANART_API_KEY must be set for fetching TV show posters")

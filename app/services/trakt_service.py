@@ -2,6 +2,7 @@ import httpx
 from typing import List, Dict, Any
 import logging
 from app.core.config import settings
+from app.services.fanart_service import get_tv_poster
 
 logger = logging.getLogger(__name__)
 
@@ -30,11 +31,17 @@ async def get_shows_by_runtime(max_runtime: int) -> List[Dict[str, Any]]:
                 runtime = show.get("runtime", 0)
                 
                 if runtime > 0 and runtime <= max_runtime:
+                    tvdb_id = str(show.get("ids", {}).get("tvdb", ""))
+                    poster_url = await get_tv_poster(tvdb_id) if tvdb_id else None
+                    
+                    if not poster_url:
+                        poster_url = "https://placehold.co/300x450/5B8DBE/FFFFFF?text=No+Poster"
+                    
                     shows.append({
                         "id": str(show.get("ids", {}).get("trakt", "")),
                         "name": show.get("title", ""),
                         "overview": show.get("overview", ""),
-                        "poster_path": f"https://via.placeholder.com/300x450?text={show.get('title', 'Show')}",
+                        "poster_path": poster_url,
                         "episode_run_time": runtime
                     })
             
