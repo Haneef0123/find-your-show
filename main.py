@@ -29,3 +29,11 @@ app.include_router(graphql_app, prefix="/graphql")
 @app.get("/")
 async def read_root():
     return {"message": "Welcome to the Time-Fit TV API. Please visit /graphql to use the service."}
+
+@app.get("/health")
+async def health_check():
+    return {
+        "status": "healthy",
+        "service": "Time-Fit TV API",
+        "version": "0.1.0"
+    }

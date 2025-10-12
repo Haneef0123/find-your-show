@@ -73,10 +73,15 @@ Time-Fit TV is a full-stack web application that provides personalized TV show r
 ## Environment Variables
 
 ### Backend (Replit Secrets)
+**Required:**
+- `DATABASE_URL` - PostgreSQL database connection URL (auto-configured by Replit)
 - `TRAKT_CLIENT_ID` - Trakt API Client ID
 - `TRAKT_CLIENT_SECRET` - Trakt API Client Secret
 - `FANART_API_KEY` - Fanart.tv API key for TV show posters
-- `JWT_SECRET_KEY` - Secret key for JWT token signing
+- `JWT_SECRET_KEY` - Secret key for JWT token signing (generate random 32+ character string)
+
+**Database (Auto-configured):**
+- `PGPORT`, `PGUSER`, `PGPASSWORD`, `PGDATABASE`, `PGHOST` - PostgreSQL connection details
 
 ### Frontend (.env.local)
 - `NEXT_PUBLIC_GRAPHQL_URL` - GraphQL API endpoint URL (uses Next.js proxy to backend)
@@ -119,6 +124,23 @@ Time-Fit TV is a full-stack web application that provides personalized TV show r
 - ✅ Apollo Client GraphQL integration
 - ✅ Authentication flow (login/register pages)
 - ✅ Home page with time-based recommendations
+
+## Production Features
+
+### Database Persistence
+- **PostgreSQL Integration**: Users are stored in PostgreSQL database with proper async SQLAlchemy models
+- **Session Management**: Async database sessions with proper lifecycle management
+- **Connection Handling**: Optimized connection pooling with pre-ping and SSL support
+
+### API Performance & Caching
+- **In-Memory Cache**: LRU cache with 1000-entry limit and TTL-based eviction
+- **Trakt API Caching**: 10-minute TTL for show recommendations by runtime
+- **Fanart Caching**: 1-hour TTL for poster URLs, 60-second negative caching for errors
+- **Cache Hit/Miss Logging**: Detailed logging for monitoring cache performance
+
+### Monitoring & Health
+- **Health Check Endpoint**: `/health` endpoint for monitoring system status
+- **Structured Logging**: Cache hits, misses, and API errors logged for observability
 
 ## Recent Changes (October 12, 2025)
 - Switched from TMDB API to Trakt API for TV show data
