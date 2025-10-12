@@ -125,8 +125,9 @@ Time-Fit TV is a full-stack web application that provides personalized TV show r
 - Configured mobile-first responsive design
 - Set up Apollo Client for GraphQL communication
 - **Bug Fixes**: 
-  - Fixed Context class to inherit from BaseContext (resolved 500 error on registration)
-  - Fixed password hashing to handle bcrypt's 72-byte limit
+  - Fixed Context class to inherit from BaseContext (resolved InvalidCustomContext error)
+  - Replaced passlib with direct bcrypt usage (resolved initialization failures)
+  - Fixed password hashing to handle bcrypt's 72-byte limit with proper truncation
 
 ## User Preferences
 - Use Trakt API for TV show data
