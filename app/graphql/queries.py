@@ -1,7 +1,7 @@
 import strawberry
 from typing import List, Optional
 from app.graphql.types import TVShow, User
-from app.services.tmdb_service import get_shows_by_runtime
+from app.services.trakt_service import get_shows_by_runtime
 from strawberry.types import Info
 
 @strawberry.type
