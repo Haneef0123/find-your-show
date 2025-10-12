@@ -41,7 +41,8 @@ async def get_shows_by_runtime(max_runtime: int, genre: Optional[str] = None) ->
             
             candidate_shows = []
             for item in data:
-                show = item.get("show", {})
+                # Popular endpoint returns shows directly, trending wraps them
+                show = item if isinstance(item, dict) and 'title' in item else item.get("show", {})
                 runtime = show.get("runtime", 0)
                 
                 if runtime > 0 and runtime <= max_runtime:

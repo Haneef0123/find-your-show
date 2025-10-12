@@ -15,9 +15,27 @@ interface TVShow {
   episodeRunTime: number;
 }
 
+const GENRES = [
+  { value: "", label: "All Genres" },
+  { value: "action", label: "Action" },
+  { value: "adventure", label: "Adventure" },
+  { value: "animation", label: "Animation" },
+  { value: "comedy", label: "Comedy" },
+  { value: "crime", label: "Crime" },
+  { value: "documentary", label: "Documentary" },
+  { value: "drama", label: "Drama" },
+  { value: "fantasy", label: "Fantasy" },
+  { value: "horror", label: "Horror" },
+  { value: "mystery", label: "Mystery" },
+  { value: "romance", label: "Romance" },
+  { value: "science-fiction", label: "Sci-Fi" },
+  { value: "thriller", label: "Thriller" },
+];
+
 export default function HomePage() {
   const router = useRouter();
   const [timeAvailable, setTimeAvailable] = useState<number>(30);
+  const [selectedGenre, setSelectedGenre] = useState<string>("");
   const [shows, setShows] = useState<TVShow[]>([]);
   
   // Check token on mount - synchronously to avoid flicker
@@ -47,7 +65,10 @@ export default function HomePage() {
   const handleSearch = async () => {
     try {
       const { data } = await getRecommendations({
-        variables: { timeAvailable },
+        variables: { 
+          timeAvailable,
+          genre: selectedGenre || null
+        },
       });
       setShows(data?.recommendations || []);
     } catch (error) {
@@ -117,38 +138,59 @@ export default function HomePage() {
 
         <div className="max-w-2xl mx-auto mb-12">
           <div className="bg-white rounded-2xl shadow-lg p-6 md:p-8">
-            <label htmlFor="time" className="block text-lg font-semibold text-navy mb-4">
-              How much time do you have? (minutes)
-            </label>
-            <div className="flex gap-4 items-end">
-              <div className="flex-1">
-                <input
-                  type="number"
-                  id="time"
-                  value={timeAvailable}
-                  onChange={(e) => setTimeAvailable(Number(e.target.value))}
-                  min="10"
-                  max="180"
-                  className="w-full px-4 py-3 text-lg rounded-lg border-2 border-gray-200 focus:border-primary focus:outline-none transition-colors"
-                  placeholder="30"
-                />
-                <input
-                  type="range"
-                  value={timeAvailable}
-                  onChange={(e) => setTimeAvailable(Number(e.target.value))}
-                  min="10"
-                  max="180"
-                  className="w-full mt-2"
-                />
+            <div className="mb-6">
+              <label htmlFor="time" className="block text-lg font-semibold text-navy mb-4">
+                How much time do you have? (minutes)
+              </label>
+              <div className="flex gap-4 items-end">
+                <div className="flex-1">
+                  <input
+                    type="number"
+                    id="time"
+                    value={timeAvailable}
+                    onChange={(e) => setTimeAvailable(Number(e.target.value))}
+                    min="10"
+                    max="180"
+                    className="w-full px-4 py-3 text-lg rounded-lg border-2 border-gray-200 focus:border-primary focus:outline-none transition-colors"
+                    placeholder="30"
+                  />
+                  <input
+                    type="range"
+                    value={timeAvailable}
+                    onChange={(e) => setTimeAvailable(Number(e.target.value))}
+                    min="10"
+                    max="180"
+                    className="w-full mt-2"
+                  />
+                </div>
               </div>
-              <button
-                onClick={handleSearch}
-                disabled={recsLoading}
-                className="px-6 py-3 bg-navy hover:bg-navy-light text-white font-semibold rounded-lg transition-colors disabled:opacity-50 whitespace-nowrap"
-              >
-                {recsLoading ? "Searching..." : "Find Shows"}
-              </button>
             </div>
+
+            <div className="mb-6">
+              <label htmlFor="genre" className="block text-lg font-semibold text-navy mb-4">
+                Genre (optional)
+              </label>
+              <select
+                id="genre"
+                value={selectedGenre}
+                onChange={(e) => setSelectedGenre(e.target.value)}
+                className="w-full px-4 py-3 text-lg rounded-lg border-2 border-gray-200 focus:border-primary focus:outline-none transition-colors bg-white"
+              >
+                {GENRES.map((genre) => (
+                  <option key={genre.value} value={genre.value}>
+                    {genre.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <button
+              onClick={handleSearch}
+              disabled={recsLoading}
+              className="w-full px-6 py-3 bg-navy hover:bg-navy-light text-white font-semibold rounded-lg transition-colors disabled:opacity-50"
+            >
+              {recsLoading ? "Searching..." : "Find Shows"}
+            </button>
           </div>
         </div>
 

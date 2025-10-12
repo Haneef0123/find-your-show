@@ -54,6 +54,10 @@ externalPort = 80
 localPort = 8000
 externalPort = 8000
 
+[[ports]]
+localPort = 45031
+externalPort = 3000
+
 [deployment]
 deploymentTarget = "autoscale"
 build = ["sh", "-c", "cd frontend && npm run build"]
