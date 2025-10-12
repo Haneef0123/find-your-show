@@ -4,10 +4,20 @@ from typing import List, Dict, Any, Optional
 import logging
 from app.core.config import settings
 from app.services.fanart_service import get_tv_poster
+from app.core.cache import api_cache
 
 logger = logging.getLogger(__name__)
 
 async def get_shows_by_runtime(max_runtime: int) -> List[Dict[str, Any]]:
+    cache_key = f"trakt_shows_{max_runtime}"
+    is_hit, cached_result = await api_cache.get(cache_key)
+    
+    if is_hit:
+        logger.info(f"Cache hit for Trakt shows with runtime <= {max_runtime}")
+        return cached_result
+    
+    logger.info(f"Cache miss for Trakt shows with runtime <= {max_runtime}, fetching from API")
+    
     try:
         async with httpx.AsyncClient(timeout=10.0) as client:
             headers = {
@@ -66,6 +76,8 @@ async def get_shows_by_runtime(max_runtime: int) -> List[Dict[str, Any]]:
                     "episode_run_time": show["episode_run_time"]
                 })
             
+            await api_cache.set(cache_key, shows, ttl_seconds=600)
+            logger.info(f"Cached Trakt shows for runtime <= {max_runtime} (10 min TTL)")
             return shows
     except httpx.HTTPStatusError as e:
         logger.error(f"Trakt API error: {e.response.status_code} - {e.response.text}")
