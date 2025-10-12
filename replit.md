@@ -49,8 +49,9 @@ Time-Fit TV is a full-stack web application that provides personalized TV show r
 
 2. **TV Show Recommendations**
    - Time-based filtering (episodes that fit available time)
-   - Integration with Trakt API
-   - Display show details: name, overview, runtime
+   - Genre filtering (optional) - 14 genres including Action, Comedy, Drama, Sci-Fi, Thriller, etc.
+   - Integration with Trakt API (popular endpoint with genre support)
+   - Display show details: name, overview, runtime, poster images
 
 3. **Responsive Design**
    - Mobile-first approach
@@ -107,7 +108,7 @@ Time-Fit TV is a full-stack web application that provides personalized TV show r
 ### GraphQL Operations
 
 #### Public Endpoints (No Authentication Required)
-1. **recommendations(timeAvailable: Int!)** - Get TV shows by runtime
+1. **recommendations(timeAvailable: Int!, genre: String)** - Get TV shows by runtime and optional genre. Supported genres: action, adventure, animation, comedy, crime, documentary, drama, fantasy, horror, mystery, romance, science-fiction, thriller
 
 #### Protected Endpoints (Authentication Required)
 **Mutations:**
@@ -157,7 +158,17 @@ Time-Fit TV is a full-stack web application that provides personalized TV show r
   - Run command: `./start.sh`
   - Next.js proxy routes `/api/graphql` to backend at `http://127.0.0.1:8000/graphql`
 
-## Recent Changes (October 12, 2025)
+## Recent Changes (October 13, 2025)
+- **Added Genre Filtering** 🎬
+  - Users can now filter recommendations by genre (14 genres available)
+  - Genres: action, adventure, animation, comedy, crime, documentary, drama, fantasy, horror, mystery, romance, science-fiction, thriller
+  - Mobile-friendly genre dropdown selector on homepage
+  - Backend switched to Trakt popular endpoint (supports genre filtering)
+  - Cache properly isolates results by genre for performance
+  - GraphQL schema extended with optional `genre` parameter
+  - Backward compatible - existing queries work without genre parameter
+
+## Changes (October 12, 2025)
 - Switched from TMDB API to Trakt API for TV show data
 - **Integrated Fanart.tv for TV show posters** (TMDB blocked in India)
   - Created fanart_service.py for poster fetching
