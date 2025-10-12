@@ -1,5 +1,6 @@
 import httpx
-from typing import List, Dict, Any
+import asyncio
+from typing import List, Dict, Any, Optional
 import logging
 from app.core.config import settings
 from app.services.fanart_service import get_tv_poster
@@ -25,27 +26,47 @@ async def get_shows_by_runtime(max_runtime: int) -> List[Dict[str, Any]]:
             response.raise_for_status()
             data = response.json()
             
-            shows = []
+            candidate_shows = []
             for item in data:
                 show = item.get("show", {})
                 runtime = show.get("runtime", 0)
                 
                 if runtime > 0 and runtime <= max_runtime:
-                    tvdb_id = str(show.get("ids", {}).get("tvdb", ""))
-                    poster_url = await get_tv_poster(tvdb_id) if tvdb_id else None
-                    
-                    if not poster_url:
-                        poster_url = "https://placehold.co/300x450/5B8DBE/FFFFFF?text=No+Poster"
-                    
-                    shows.append({
+                    tvdb_id = show.get("ids", {}).get("tvdb")
+                    candidate_shows.append({
                         "id": str(show.get("ids", {}).get("trakt", "")),
                         "name": show.get("title", ""),
                         "overview": show.get("overview", ""),
-                        "poster_path": poster_url,
+                        "tvdb_id": str(tvdb_id) if tvdb_id else None,
                         "episode_run_time": runtime
                     })
             
-            return shows[:10]
+            candidate_shows = candidate_shows[:10]
+            
+            poster_tasks = [
+                get_tv_poster(show["tvdb_id"], client) if show["tvdb_id"] else asyncio.sleep(0, result=None)
+                for show in candidate_shows
+            ]
+            poster_urls = await asyncio.gather(*poster_tasks, return_exceptions=True)
+            
+            shows = []
+            for show, poster_url in zip(candidate_shows, poster_urls):
+                if isinstance(poster_url, Exception):
+                    logger.error(f"Error fetching poster for {show['name']}: {poster_url}")
+                    poster_url = None
+                
+                if not poster_url:
+                    poster_url = "https://placehold.co/300x450/5B8DBE/FFFFFF?text=No+Poster"
+                
+                shows.append({
+                    "id": show["id"],
+                    "name": show["name"],
+                    "overview": show["overview"],
+                    "poster_path": poster_url,
+                    "episode_run_time": show["episode_run_time"]
+                })
+            
+            return shows
     except httpx.HTTPStatusError as e:
         logger.error(f"Trakt API error: {e.response.status_code} - {e.response.text}")
         raise Exception(f"Failed to fetch shows from Trakt API: {e.response.status_code}")
