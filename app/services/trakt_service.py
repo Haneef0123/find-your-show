@@ -8,15 +8,15 @@ from app.core.cache import api_cache
 
 logger = logging.getLogger(__name__)
 
-async def get_shows_by_runtime(max_runtime: int) -> List[Dict[str, Any]]:
-    cache_key = f"trakt_shows_{max_runtime}"
+async def get_shows_by_runtime(max_runtime: int, genre: Optional[str] = None) -> List[Dict[str, Any]]:
+    cache_key = f"trakt_shows_{max_runtime}_{genre or 'all'}"
     is_hit, cached_result = await api_cache.get(cache_key)
     
     if is_hit:
-        logger.info(f"Cache hit for Trakt shows with runtime <= {max_runtime}")
+        logger.info(f"Cache hit for Trakt shows with runtime <= {max_runtime}, genre: {genre or 'all'}")
         return cached_result
     
-    logger.info(f"Cache miss for Trakt shows with runtime <= {max_runtime}, fetching from API")
+    logger.info(f"Cache miss for Trakt shows with runtime <= {max_runtime}, genre: {genre or 'all'}, fetching from API")
     
     try:
         async with httpx.AsyncClient(timeout=10.0) as client:
@@ -26,11 +26,14 @@ async def get_shows_by_runtime(max_runtime: int) -> List[Dict[str, Any]]:
                 "trakt-api-key": settings.TRAKT_CLIENT_ID
             }
             
-            url = "https://api.trakt.tv/shows/trending"
+            url = "https://api.trakt.tv/shows/popular"
             params = {
                 "extended": "full",
-                "limit": 20
+                "limit": 50
             }
+            
+            if genre:
+                params["genres"] = genre
             
             response = await client.get(url, headers=headers, params=params)
             response.raise_for_status()
@@ -75,7 +78,7 @@ async def get_shows_by_runtime(max_runtime: int) -> List[Dict[str, Any]]:
                 })
             
             await api_cache.set(cache_key, shows, ttl_seconds=600)
-            logger.info(f"Cached Trakt shows for runtime <= {max_runtime} (10 min TTL)")
+            logger.info(f"Cached Trakt shows for runtime <= {max_runtime}, genre: {genre or 'all'} (10 min TTL)")
             return shows
     except httpx.HTTPStatusError as e:
         logger.error(f"Trakt API error: {e.response.status_code} - {e.response.text}")
