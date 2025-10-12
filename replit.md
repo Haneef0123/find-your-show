@@ -9,7 +9,9 @@ Time-Fit TV is a full-stack web application that provides personalized TV show r
 - **Framework**: FastAPI (Python)
 - **GraphQL**: Strawberry GraphQL
 - **Authentication**: JWT (JSON Web Tokens) with bcrypt password hashing
-- **API Integration**: Trakt TV API for show data
+- **API Integration**: 
+  - Trakt TV API for show metadata (titles, runtimes, IDs)
+  - Fanart.tv API for TV show posters and artwork
 - **Server**: Uvicorn (ASGI)
 
 ### Frontend
@@ -73,6 +75,7 @@ Time-Fit TV is a full-stack web application that provides personalized TV show r
 ### Backend (Replit Secrets)
 - `TRAKT_CLIENT_ID` - Trakt API Client ID
 - `TRAKT_CLIENT_SECRET` - Trakt API Client Secret
+- `FANART_API_KEY` - Fanart.tv API key for TV show posters
 - `JWT_SECRET_KEY` - Secret key for JWT token signing
 
 ### Frontend (.env.local)
@@ -119,6 +122,11 @@ Time-Fit TV is a full-stack web application that provides personalized TV show r
 
 ## Recent Changes (October 12, 2025)
 - Switched from TMDB API to Trakt API for TV show data
+- **Integrated Fanart.tv for TV show posters** (TMDB blocked in India)
+  - Created fanart_service.py for poster fetching
+  - Concurrent poster loading with asyncio.gather (sub-10s for 10 shows)
+  - Shared HTTP client for optimal performance
+  - Fallback placeholder for shows without posters
 - Implemented complete authentication system with JWT
 - Built responsive frontend with Next.js 14 and Tailwind CSS
 - Added SEO features including sitemap and meta tags
@@ -128,6 +136,7 @@ Time-Fit TV is a full-stack web application that provides personalized TV show r
   - Fixed Context class to inherit from BaseContext (resolved InvalidCustomContext error)
   - Replaced passlib with direct bcrypt usage (resolved initialization failures)
   - Fixed password hashing to handle bcrypt's 72-byte limit with proper truncation
+  - Fixed GraphQL URL from HTTPS to HTTP to resolve SSL protocol errors
 
 ## User Preferences
 - Use Trakt API for TV show data
