@@ -106,13 +106,16 @@ Time-Fit TV is a full-stack web application that provides personalized TV show r
 
 ### GraphQL Operations
 
-#### Mutations
+#### Public Endpoints (No Authentication Required)
+1. **recommendations(timeAvailable: Int!)** - Get TV shows by runtime
+
+#### Protected Endpoints (Authentication Required)
+**Mutations:**
 1. **registerUser** - Register a new user account
 2. **login** - Authenticate and receive JWT token
 
-#### Queries
-1. **recommendations(timeAvailable: Int!)** - Get TV shows by runtime
-2. **me** - Get current authenticated user profile
+**Queries:**
+1. **me** - Get current authenticated user profile
 
 ## Current State
 - ✅ Backend FastAPI server running with Strawberry GraphQL

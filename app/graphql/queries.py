@@ -6,12 +6,9 @@ from strawberry.types import Info
 
 @strawberry.type
 class Query:
-    @strawberry.field(description="Fetches TV shows with episode runtimes less than or equal to the specified time.")
+    @strawberry.field(description="Fetches TV shows with episode runtimes less than or equal to the specified time. Public endpoint - no authentication required.")
     async def recommendations(self, time_available: int, info: Info) -> List[TVShow]:
-        current_user = getattr(info.context, "current_user", None)
-        if not current_user:
-            raise Exception("Authentication required.")
-        
+        # Public endpoint - authentication not required for browsing shows
         shows_data = await get_shows_by_runtime(time_available)
         
         return [

@@ -1,7 +1,12 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
-    domains: ['via.placeholder.com', 'image.tmdb.org', 'placehold.co', 'assets.fanart.tv'],
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'assets.fanart.tv',
+      },
+    ],
   },
   async rewrites() {
     return [

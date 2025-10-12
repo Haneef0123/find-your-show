@@ -20,15 +20,23 @@ export default function HomePage() {
   const [timeAvailable, setTimeAvailable] = useState<number>(30);
   const [shows, setShows] = useState<TVShow[]>([]);
   
-  const { data: userData, loading: userLoading } = useQuery(GET_ME);
+  // Check token on mount - synchronously to avoid flicker
+  const hasToken = typeof window !== 'undefined' && !!localStorage.getItem("token");
+  
+  // Fetch user data if token exists
+  const { data: userData, error: userError } = useQuery(GET_ME, {
+    skip: !hasToken,
+  });
+
   const [getRecommendations, { loading: recsLoading }] = useLazyQuery(GET_RECOMMENDATIONS);
 
+  // Handle authentication errors - remove invalid token
   useEffect(() => {
-    const token = localStorage.getItem("token");
-    if (!token) {
-      router.push("/login");
+    if (userError && hasToken) {
+      localStorage.removeItem("token");
+      router.refresh();
     }
-  }, [router]);
+  }, [userError, hasToken, router]);
 
   useEffect(() => {
     if (timeAvailable > 0) {
@@ -50,15 +58,8 @@ export default function HomePage() {
   const handleLogout = () => {
     localStorage.removeItem("token");
     router.push("/login");
+    router.refresh();
   };
-
-  if (userLoading) {
-    return (
-      <div className="min-h-screen bg-cream flex items-center justify-center">
-        <div className="text-navy text-xl">Loading...</div>
-      </div>
-    );
-  }
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-cream via-primary-light/20 to-coral-light/30">
@@ -67,15 +68,34 @@ export default function HomePage() {
           <div className="flex justify-between items-center">
             <h1 className="text-2xl md:text-3xl font-bold text-navy">Time-Fit TV</h1>
             <div className="flex items-center gap-4">
-              <span className="text-sm text-gray-600 hidden sm:inline">
-                Welcome, {userData?.me?.username}
-              </span>
-              <button
-                onClick={handleLogout}
-                className="px-4 py-2 bg-coral hover:bg-coral-dark text-white rounded-lg transition-colors text-sm font-semibold"
-              >
-                Logout
-              </button>
+              {hasToken && userData?.me ? (
+                <>
+                  <span className="text-sm text-gray-600 hidden sm:inline">
+                    Welcome, {userData.me.username}
+                  </span>
+                  <button
+                    onClick={handleLogout}
+                    className="px-4 py-2 bg-coral hover:bg-coral-dark text-white rounded-lg transition-colors text-sm font-semibold"
+                  >
+                    Logout
+                  </button>
+                </>
+              ) : (
+                <>
+                  <button
+                    onClick={() => router.push("/login")}
+                    className="px-4 py-2 bg-primary hover:bg-primary-dark text-white rounded-lg transition-colors text-sm font-semibold"
+                  >
+                    Login
+                  </button>
+                  <button
+                    onClick={() => router.push("/register")}
+                    className="px-4 py-2 bg-coral hover:bg-coral-dark text-white rounded-lg transition-colors text-sm font-semibold"
+                  >
+                    Sign Up
+                  </button>
+                </>
+              )}
             </div>
           </div>
         </div>
@@ -147,13 +167,19 @@ export default function HomePage() {
                 className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-shadow"
               >
                 <div className="aspect-[2/3] bg-gradient-to-br from-primary to-coral relative overflow-hidden">
-                  <Image
-                    src={show.posterPath}
-                    alt={`${show.name} poster`}
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
-                  />
+                  {show.posterPath ? (
+                    <Image
+                      src={show.posterPath}
+                      alt={`${show.name} poster`}
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center">
+                      <span className="text-white text-6xl">📺</span>
+                    </div>
+                  )}
                 </div>
                 <div className="p-4">
                   <h3 className="font-bold text-lg text-navy mb-2 line-clamp-1">{show.name}</h3>
