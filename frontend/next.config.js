@@ -9,10 +9,13 @@ const nextConfig = {
     ],
   },
   async rewrites() {
+    // Use environment variable for backend URL, fallback to localhost for dev
+    const backendUrl = process.env.BACKEND_URL || 'http://127.0.0.1:8000';
+    
     return [
       {
         source: '/api/graphql',
-        destination: 'http://localhost:8000/graphql',
+        destination: `${backendUrl}/graphql`,
       },
     ]
   },
