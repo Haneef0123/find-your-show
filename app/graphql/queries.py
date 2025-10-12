@@ -32,7 +32,7 @@ class Query:
             raise Exception("Authentication required.")
         
         return User(
-            id=strawberry.ID(current_user["id"]),
-            username=current_user["username"],
-            email=current_user["email"]
+            id=strawberry.ID(str(current_user.id)),
+            username=current_user.username,
+            email=current_user.email
         )

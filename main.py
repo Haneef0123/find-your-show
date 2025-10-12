@@ -1,11 +1,19 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from contextlib import asynccontextmanager
 from app.api.router import graphql_app
+from app.database import init_db
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    await init_db()
+    yield
 
 app = FastAPI(
     title="Time-Fit TV API",
     description="A GraphQL API for personalized, time-based TV show recommendations.",
     version="0.1.0",
+    lifespan=lifespan,
 )
 
 app.add_middleware(
