@@ -12,8 +12,8 @@ class TVShow:
     id: strawberry.ID
     name: str
     overview: Optional[str]
-    poster_path: Optional[str]
-    episode_run_time: int
+    poster_path: Optional[str] = strawberry.field(name="posterPath")
+    episode_run_time: int = strawberry.field(name="episodeRunTime")
 
 @strawberry.type
 class AuthSuccess:

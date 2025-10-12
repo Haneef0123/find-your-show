@@ -13,3 +13,9 @@ class Settings(BaseSettings):
         case_sensitive = True
 
 settings = Settings()
+
+if not settings.JWT_SECRET_KEY:
+    raise ValueError("JWT_SECRET_KEY environment variable must be set for security")
+    
+if not settings.TRAKT_CLIENT_ID or not settings.TRAKT_CLIENT_SECRET:
+    raise ValueError("TRAKT_CLIENT_ID and TRAKT_CLIENT_SECRET must be set")

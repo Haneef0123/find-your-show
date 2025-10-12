@@ -1,0 +1,140 @@
+# Time-Fit TV
+
+## Overview
+Time-Fit TV is a full-stack web application that provides personalized TV show recommendations based on available time. Users can input how much time they have, and the app will recommend shows with episode runtimes that fit their schedule.
+
+## Technology Stack
+
+### Backend
+- **Framework**: FastAPI (Python)
+- **GraphQL**: Strawberry GraphQL
+- **Authentication**: JWT (JSON Web Tokens) with bcrypt password hashing
+- **API Integration**: Trakt TV API for show data
+- **Server**: Uvicorn (ASGI)
+
+### Frontend
+- **Framework**: Next.js 14 with App Router
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS (mobile-first design)
+- **GraphQL Client**: Apollo Client
+- **Forms**: React Hook Form with Zod validation
+- **Animations**: Framer Motion
+- **Fonts**: Inter and Poppins (Google Fonts)
+
+## Architecture
+
+### Project Structure
+```
+/
+├── app/                    # Backend Python application
+│   ├── api/               # API routes and schema
+│   ├── core/              # Core utilities (config, security, context)
+│   ├── graphql/           # GraphQL types, queries, mutations
+│   └── services/          # External service integrations (Trakt)
+├── frontend/              # Next.js frontend application
+│   ├── app/               # Next.js app directory
+│   ├── components/        # React components
+│   ├── lib/               # Utilities and GraphQL setup
+│   └── public/            # Static assets
+└── main.py                # FastAPI entry point
+```
+
+### Features Implemented
+1. **User Authentication**
+   - Registration with username, email, and password
+   - Login with JWT token generation
+   - Protected routes and resolvers
+
+2. **TV Show Recommendations**
+   - Time-based filtering (episodes that fit available time)
+   - Integration with Trakt API
+   - Display show details: name, overview, runtime
+
+3. **Responsive Design**
+   - Mobile-first approach
+   - Touch-friendly interface
+   - Responsive layouts for mobile, tablet, and desktop
+
+4. **SEO Optimization**
+   - Server-side rendering (SSR) support
+   - Meta tags and Open Graph support
+   - XML sitemap generation
+   - robots.txt configuration
+   - PWA manifest
+
+### Color Palette
+- **Primary Blue**: #5B8DBE (soft blue)
+- **Coral Accent**: #F4A89E (coral/salmon)
+- **Navy**: #1E3A5F (navy blue)
+- **Cream Background**: #F5F1E8 (beige/cream)
+
+## Environment Variables
+
+### Backend (Replit Secrets)
+- `TRAKT_CLIENT_ID` - Trakt API Client ID
+- `TRAKT_CLIENT_SECRET` - Trakt API Client Secret
+- `JWT_SECRET_KEY` - Secret key for JWT token signing
+
+### Frontend (.env.local)
+- `NEXT_PUBLIC_GRAPHQL_URL` - GraphQL API endpoint URL
+
+## Workflows
+
+### Backend Workflow
+- **Command**: `uvicorn main:app --host 0.0.0.0 --port 8000`
+- **Port**: 8000
+- **Purpose**: Runs the FastAPI GraphQL API server
+
+### Frontend Workflow
+- **Command**: `cd frontend && npm run dev`
+- **Port**: 5000
+- **Purpose**: Runs the Next.js development server
+
+## API Endpoints
+
+### GraphQL Endpoint
+- **URL**: `/graphql`
+- **Interactive Interface**: GraphiQL available at `/graphql`
+
+### GraphQL Operations
+
+#### Mutations
+1. **registerUser** - Register a new user account
+2. **login** - Authenticate and receive JWT token
+
+#### Queries
+1. **recommendations(timeAvailable: Int!)** - Get TV shows by runtime
+2. **me** - Get current authenticated user profile
+
+## Current State
+- ✅ Backend FastAPI server running with Strawberry GraphQL
+- ✅ Trakt API integration for TV show data
+- ✅ JWT authentication with bcrypt password hashing
+- ✅ Next.js frontend with TypeScript and Tailwind CSS
+- ✅ Mobile-responsive design system
+- ✅ SEO optimization (meta tags, sitemap, robots.txt)
+- ✅ Apollo Client GraphQL integration
+- ✅ Authentication flow (login/register pages)
+- ✅ Home page with time-based recommendations
+
+## Recent Changes (October 12, 2025)
+- Switched from TMDB API to Trakt API for TV show data
+- Implemented complete authentication system with JWT
+- Built responsive frontend with Next.js 14 and Tailwind CSS
+- Added SEO features including sitemap and meta tags
+- Configured mobile-first responsive design
+- Set up Apollo Client for GraphQL communication
+
+## User Preferences
+- Use Trakt API for TV show data
+- Mobile-first responsive design is critical
+- SEO optimization for Google search visibility
+- Modern, clean UI following the provided design patterns
+- Color scheme: soft blues, coral accents, navy, and cream backgrounds
+
+## Next Phase Features (Not Implemented)
+- PostgreSQL database for persistent user data
+- User watchlist and favorites functionality
+- Advanced filtering (genre, rating, year)
+- Recommendation history tracking
+- Personalized suggestions based on viewing patterns
