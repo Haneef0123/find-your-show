@@ -145,6 +145,18 @@ Time-Fit TV is a full-stack web application that provides personalized TV show r
 - **Health Check Endpoint**: `/health` endpoint for monitoring system status
 - **Structured Logging**: Cache hits, misses, and API errors logged for observability
 
+### Deployment Orchestration
+- **Startup Script**: `start.sh` ensures proper service initialization order
+  - Starts FastAPI backend first on port 8000
+  - Polls `/health` endpoint until backend is ready (max 30 retries)
+  - Then starts Next.js frontend on port 5000
+  - Prevents ECONNREFUSED errors from race conditions
+- **Production Configuration**:
+  - Deployment target: Autoscale
+  - Build command: `cd frontend && npm run build`
+  - Run command: `./start.sh`
+  - Next.js proxy routes `/api/graphql` to backend at `http://127.0.0.1:8000/graphql`
+
 ## Recent Changes (October 12, 2025)
 - Switched from TMDB API to Trakt API for TV show data
 - **Integrated Fanart.tv for TV show posters** (TMDB blocked in India)
@@ -179,6 +191,7 @@ Time-Fit TV is a full-stack web application that provides personalized TV show r
   - Fixed login detection flicker with synchronous token check
   - Removed dangerous SVG image support for security (XSS prevention)
   - Fixed Apollo Client deprecation warning (onError → useEffect)
+  - **Fixed production deployment ECONNREFUSED errors**: Created startup orchestration script (start.sh) that ensures backend starts and is healthy before frontend starts, preventing race conditions
 
 ## User Preferences
 - Use Trakt API for TV show data

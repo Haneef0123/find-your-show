@@ -5,6 +5,14 @@
 
 set -e  # Exit on error
 
+# Trap to clean up child processes on exit
+cleanup() {
+  echo "🛑 Shutting down services..."
+  kill $BACKEND_PID $FRONTEND_PID 2>/dev/null || true
+  exit
+}
+trap cleanup SIGINT SIGTERM EXIT
+
 echo "🚀 Starting Time-Fit TV deployment..."
 
 # Start the FastAPI backend in the background
@@ -32,6 +40,7 @@ done
 
 if [ "$BACKEND_READY" = false ]; then
   echo "❌ Backend failed to start after $MAX_RETRIES seconds"
+  echo "💡 Check backend logs for errors. Common issues: missing secrets, database connection"
   kill $BACKEND_PID 2>/dev/null || true
   exit 1
 fi
