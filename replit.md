@@ -79,7 +79,7 @@ Time-Fit TV is a full-stack web application that provides personalized TV show r
 - `JWT_SECRET_KEY` - Secret key for JWT token signing
 
 ### Frontend (.env.local)
-- `NEXT_PUBLIC_GRAPHQL_URL` - GraphQL API endpoint URL
+- `NEXT_PUBLIC_GRAPHQL_URL` - GraphQL API endpoint URL (uses Next.js proxy to backend)
 
 ## Workflows
 
@@ -136,7 +136,8 @@ Time-Fit TV is a full-stack web application that provides personalized TV show r
   - Fixed Context class to inherit from BaseContext (resolved InvalidCustomContext error)
   - Replaced passlib with direct bcrypt usage (resolved initialization failures)
   - Fixed password hashing to handle bcrypt's 72-byte limit with proper truncation
-  - Fixed GraphQL URL from HTTPS to HTTP to resolve SSL protocol errors
+  - Fixed Replit port limitation by adding Next.js proxy for GraphQL API (only port 5000 is publicly accessible)
+  - Configured Next.js rewrites to route /api/graphql to backend on port 8000
 
 ## User Preferences
 - Use Trakt API for TV show data
