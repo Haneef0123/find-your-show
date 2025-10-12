@@ -65,9 +65,7 @@ async def get_shows_by_runtime(max_runtime: int) -> List[Dict[str, Any]]:
                     logger.error(f"Error fetching poster for {show['name']}: {poster_url}")
                     poster_url = None
                 
-                if not poster_url:
-                    poster_url = "https://placehold.co/300x450/5B8DBE/FFFFFF?text=No+Poster"
-                
+                # Use None for missing posters - frontend will show emoji fallback
                 shows.append({
                     "id": show["id"],
                     "name": show["name"],
