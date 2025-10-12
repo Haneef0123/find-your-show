@@ -151,19 +151,34 @@ Time-Fit TV is a full-stack web application that provides personalized TV show r
   - Created fanart_service.py for poster fetching
   - Concurrent poster loading with asyncio.gather (sub-10s for 10 shows)
   - Shared HTTP client for optimal performance
-  - Fallback placeholder for shows without posters
+  - Safe emoji fallback (📺) for shows without posters
 - Implemented complete authentication system with JWT
 - Built responsive frontend with Next.js 14 and Tailwind CSS
 - Added SEO features including sitemap and meta tags
 - Configured mobile-first responsive design
 - Set up Apollo Client for GraphQL communication
+- **Migrated to production-ready PostgreSQL database**
+  - Replaced in-memory storage with async SQLAlchemy models
+  - Proper session lifecycle management and connection pooling
+- **Implemented production-grade API caching**
+  - LRU cache with 1000-entry limit and TTL-based eviction
+  - Trakt API: 10-minute cache, Fanart API: 1-hour cache
+  - Negative caching (404s: 1 hour, errors: 60 seconds)
+  - Cache hit/miss logging for observability
+- **Added public browsing support**
+  - Recommendations API now public (no authentication required)
+  - User authentication optional for browsing shows
+  - Login/register available for future features (watchlist, favorites)
 - **Bug Fixes**: 
   - Fixed Context class to inherit from BaseContext (resolved InvalidCustomContext error)
   - Replaced passlib with direct bcrypt usage (resolved initialization failures)
   - Fixed password hashing to handle bcrypt's 72-byte limit with proper truncation
   - Fixed Replit port limitation by adding Next.js proxy for GraphQL API (only port 5000 is publicly accessible)
   - Configured Next.js rewrites to route /api/graphql to backend on port 8000
-  - **Fixed poster images not displaying**: Added Next.js Image component to render posterPath from fanart.tv (previously showed placeholder TV emoji)
+  - Fixed poster images not displaying: Added Next.js Image component to render posterPath from fanart.tv
+  - Fixed login detection flicker with synchronous token check
+  - Removed dangerous SVG image support for security (XSS prevention)
+  - Fixed Apollo Client deprecation warning (onError → useEffect)
 
 ## User Preferences
 - Use Trakt API for TV show data
