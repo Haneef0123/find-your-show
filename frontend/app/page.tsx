@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { useQuery, useLazyQuery } from "@apollo/client";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 import { GET_ME, GET_RECOMMENDATIONS } from "@/lib/graphql/queries";
 import { motion } from "framer-motion";
 
@@ -145,10 +146,14 @@ export default function HomePage() {
                 transition={{ delay: index * 0.1 }}
                 className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-shadow"
               >
-                <div className="aspect-[2/3] bg-gradient-to-br from-primary to-coral relative">
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <span className="text-white text-6xl opacity-20">📺</span>
-                  </div>
+                <div className="aspect-[2/3] bg-gradient-to-br from-primary to-coral relative overflow-hidden">
+                  <Image
+                    src={show.posterPath}
+                    alt={`${show.name} poster`}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
+                  />
                 </div>
                 <div className="p-4">
                   <h3 className="font-bold text-lg text-navy mb-2 line-clamp-1">{show.name}</h3>

@@ -138,6 +138,7 @@ Time-Fit TV is a full-stack web application that provides personalized TV show r
   - Fixed password hashing to handle bcrypt's 72-byte limit with proper truncation
   - Fixed Replit port limitation by adding Next.js proxy for GraphQL API (only port 5000 is publicly accessible)
   - Configured Next.js rewrites to route /api/graphql to backend on port 8000
+  - **Fixed poster images not displaying**: Added Next.js Image component to render posterPath from fanart.tv (previously showed placeholder TV emoji)
 
 ## User Preferences
 - Use Trakt API for TV show data
