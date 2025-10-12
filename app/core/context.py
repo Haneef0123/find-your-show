@@ -1,10 +1,12 @@
 from typing import Optional
 from fastapi import Request
+from strawberry.fastapi import BaseContext
 from app.core.security import decode_access_token
 from app.db import users_db
 
-class Context:
+class Context(BaseContext):
     def __init__(self, current_user: Optional[dict] = None):
+        super().__init__()
         self.current_user = current_user
 
 async def get_context(request: Request) -> Context:
