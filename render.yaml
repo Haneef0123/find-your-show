@@ -1,0 +1,32 @@
+services:
+  # Backend API Service
+  - type: web
+    name: timefit-tv-backend
+    runtime: docker
+    region: oregon
+    plan: starter
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: TRAKT_CLIENT_ID
+        sync: false
+      - key: TRAKT_CLIENT_SECRET
+        sync: false
+      - key: FANART_API_KEY
+        sync: false
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: ALLOWED_ORIGINS
+        value: https://your-netlify-site.netlify.app
+      - key: APP_ENV
+        value: production
+    healthCheckPath: /health
+
+  # PostgreSQL Database (Optional - use Neon instead for better free tier)
+  # Uncomment below if you want to use Render PostgreSQL instead of Neon
+  # - type: pserv
+  #   name: timefit-tv-db
+  #   plan: starter
+  #   region: oregon
+  #   ipAllowList: []

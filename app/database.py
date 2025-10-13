@@ -46,6 +46,6 @@ async def get_session() -> AsyncSession:
     async with async_session_maker() as session:
         yield session
 
-async def init_db():
-    async with engine.begin() as conn:
-        await conn.run_sync(Base.metadata.create_all)
+# Note: Database tables are now managed via Alembic migrations
+# Run: alembic upgrade head
+# DO NOT use Base.metadata.create_all() in production
