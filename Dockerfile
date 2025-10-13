@@ -39,8 +39,9 @@ COPY --from=builder /root/.local /root/.local
 # Copy application code
 COPY . .
 
-# Expose port
+# Expose port (Render uses PORT env variable, defaults to 10000)
 EXPOSE 8000
 
 # Run database migrations and start server
-CMD ["sh", "-c", "alembic upgrade head && uvicorn main:app --host 0.0.0.0 --port 8000"]
+# Use PORT environment variable from Render, fallback to 8000 for local dev
+CMD ["sh", "-c", "alembic upgrade head && uvicorn main:app --host 0.0.0.0 --port ${PORT:-8000}"]
