@@ -155,7 +155,7 @@ Time-Fit TV is a full-stack web application that provides personalized TV show r
 - **Production Configuration**:
   - Deployment target: Autoscale
   - Build command: `cd frontend && npm run build`
-  - Run command: `./start.sh`
+  - Run command: `bash start.sh` (uses explicit bash interpreter to avoid permission issues)
   - Next.js proxy routes `/api/graphql` to backend at `http://127.0.0.1:8000/graphql`
 
 ## Recent Changes (October 13, 2025)
@@ -167,6 +167,12 @@ Time-Fit TV is a full-stack web application that provides personalized TV show r
   - Cache properly isolates results by genre for performance
   - GraphQL schema extended with optional `genre` parameter
   - Backward compatible - existing queries work without genre parameter
+
+- **Fixed Production Deployment** 🚀
+  - Updated run command to use `bash start.sh` instead of `./start.sh`
+  - Eliminates permission denied errors (exit status 126) in production
+  - More robust and portable approach using explicit bash interpreter
+  - Production-ready deployment configuration now stable
 
 ## Changes (October 12, 2025)
 - Switched from TMDB API to Trakt API for TV show data
