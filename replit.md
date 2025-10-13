@@ -236,6 +236,7 @@ Time-Fit TV is a full-stack web application that provides personalized TV show r
 - SEO optimization for Google search visibility
 - Modern, clean UI following the provided design patterns
 - Color scheme: soft blues, coral accents, navy, and cream backgrounds
+- Show details page layout: Info and Seasons sections should appear above Cast and Crew sections
 
 ## Future Enhancements
 See `TODO.md` for a complete list of planned features and improvements, including:
