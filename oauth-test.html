@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OAuth Testing - Time-Fit TV</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .section:last-child {
+            border-bottom: none;
+        }
+        
+        h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        button {
+            flex: 1;
+            min-width: 150px;
+            padding: 15px 25px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .google-btn {
+            background: #fff;
+            color: #444;
+            border: 2px solid #ddd;
+        }
+        
+        .github-btn {
+            background: #24292e;
+            color: #fff;
+        }
+        
+        .refresh-btn {
+            background: #667eea;
+            color: white;
+        }
+        
+        .logout-btn {
+            background: #e74c3c;
+            color: white;
+        }
+        
+        .test-btn {
+            background: #2ecc71;
+            color: white;
+        }
+        
+        .info-box {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        
+        .code {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            overflow-x: auto;
+            margin-top: 10px;
+        }
+        
+        .status {
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+        
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .status.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        
+        .icon {
+            width: 20px;
+            height: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎬 Time-Fit TV OAuth Testing</h1>
+        <p class="subtitle">Test OAuth implementation on implement-oauth-setup branch</p>
+        
+        <!-- Login Section -->
+        <div class="section">
+            <h2>1. Social Login</h2>
+            <div class="button-group">
+                <button class="google-btn" onclick="loginWithGoogle()">
+                    <svg class="icon" viewBox="0 0 24 24">
+                        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                        <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                    </svg>
+                    Continue with Google
+                </button>
+                
+                <button class="github-btn" onclick="loginWithGithub()">
+                    <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                    </svg>
+                    Continue with GitHub
+                </button>
+            </div>
+            
+            <div class="info-box">
+                <strong>ℹ️ Info:</strong> Click a button to test OAuth flow. You'll be redirected to the provider, then back here with a token.
+            </div>
+        </div>
+        
+        <!-- Token Management Section -->
+        <div class="section">
+            <h2>2. Token Management</h2>
+            <div class="button-group">
+                <button class="refresh-btn" onclick="refreshToken()">
+                    🔄 Refresh Token
+                </button>
+                
+                <button class="logout-btn" onclick="logout()">
+                    🚪 Logout
+                </button>
+            </div>
+            
+            <div id="tokenStatus"></div>
+        </div>
+        
+        <!-- Test API Section -->
+        <div class="section">
+            <h2>3. Test API with Token</h2>
+            <button class="test-btn" style="width: 100%;" onclick="testGraphQL()">
+                🧪 Test GraphQL Query
+            </button>
+            
+            <div id="apiStatus"></div>
+        </div>
+        
+        <!-- Current Status -->
+        <div class="section">
+            <h2>4. Current Status</h2>
+            <div id="currentStatus" class="status info">
+                Not logged in. Access token not found.
+            </div>
+            
+            <div class="code" id="tokenDisplay" style="display: none;">
+                <strong>Access Token:</strong><br>
+                <span id="tokenValue"></span>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const API_BASE = 'http://localhost:8000';
+        let accessToken = null;
+        
+        // Check URL for token on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            checkForToken();
+            updateStatus();
+        });
+        
+        function checkForToken() {
+            // Check if we're on a callback URL with token in response
+            const urlParams = new URLSearchParams(window.location.search);
+            const token = urlParams.get('access_token');
+            
+            if (token) {
+                accessToken = token;
+                localStorage.setItem('access_token', token);
+                
+                // Clean URL
+                window.history.replaceState({}, document.title, window.location.pathname);
+                
+                showStatus('success', '✅ Login successful! Token received and stored.');
+                updateStatus();
+            } else {
+                // Try to load from localStorage
+                accessToken = localStorage.getItem('access_token');
+                if (accessToken) {
+                    updateStatus();
+                }
+            }
+        }
+        
+        function loginWithGoogle() {
+            window.location.href = `${API_BASE}/auth/google/start`;
+        }
+        
+        function loginWithGithub() {
+            window.location.href = `${API_BASE}/auth/github/start`;
+        }
+        
+        async function refreshToken() {
+            try {
+                const response = await fetch(`${API_BASE}/auth/refresh`, {
+                    method: 'POST',
+                    credentials: 'include' // Important: sends cookies
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    accessToken = data.access_token;
+                    localStorage.setItem('access_token', accessToken);
+                    
+                    showStatus('success', '✅ Token refreshed successfully!', 'tokenStatus');
+                    updateStatus();
+                } else {
+                    const error = await response.json();
+                    showStatus('error', `❌ Refresh failed: ${error.detail}`, 'tokenStatus');
+                }
+            } catch (error) {
+                showStatus('error', `❌ Error: ${error.message}`, 'tokenStatus');
+            }
+        }
+        
+        async function logout() {
+            try {
+                const response = await fetch(`${API_BASE}/auth/logout`, {
+                    method: 'POST',
+                    credentials: 'include'
+                });
+                
+                if (response.ok) {
+                    accessToken = null;
+                    localStorage.removeItem('access_token');
+                    
+                    showStatus('success', '✅ Logged out successfully!', 'tokenStatus');
+                    updateStatus();
+                } else {
+                    showStatus('error', '❌ Logout failed', 'tokenStatus');
+                }
+            } catch (error) {
+                showStatus('error', `❌ Error: ${error.message}`, 'tokenStatus');
+            }
+        }
+        
+        async function testGraphQL() {
+            if (!accessToken) {
+                showStatus('error', '❌ No access token. Please login first.', 'apiStatus');
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_BASE}/graphql`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${accessToken}`
+                    },
+                    body: JSON.stringify({
+                        query: '{ __typename }'  // Simple introspection query
+                    })
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    showStatus('success', `✅ API call successful! Response: ${JSON.stringify(data)}`, 'apiStatus');
+                } else {
+                    const error = await response.json();
+                    showStatus('error', `❌ API call failed: ${JSON.stringify(error)}`, 'apiStatus');
+                }
+            } catch (error) {
+                showStatus('error', `❌ Error: ${error.message}`, 'apiStatus');
+            }
+        }
+        
+        function updateStatus() {
+            const statusDiv = document.getElementById('currentStatus');
+            const tokenDisplay = document.getElementById('tokenDisplay');
+            const tokenValue = document.getElementById('tokenValue');
+            
+            if (accessToken) {
+                try {
+                    // Decode JWT (simple base64 decode, no verification)
+                    const payload = JSON.parse(atob(accessToken.split('.')[1]));
+                    const expiresAt = new Date(payload.exp * 1000);
+                    const now = new Date();
+                    const isExpired = expiresAt < now;
+                    
+                    if (isExpired) {
+                        statusDiv.className = 'status error';
+                        statusDiv.innerHTML = `⚠️ Token expired at ${expiresAt.toLocaleString()}. Click "Refresh Token" to get a new one.`;
+                    } else {
+                        statusDiv.className = 'status success';
+                        statusDiv.innerHTML = `✅ Logged in as: <strong>${payload.email || payload.sub}</strong><br>Token expires: ${expiresAt.toLocaleString()}`;
+                    }
+                    
+                    tokenDisplay.style.display = 'block';
+                    tokenValue.textContent = accessToken.substring(0, 50) + '...';
+                } catch (error) {
+                    statusDiv.className = 'status error';
+                    statusDiv.textContent = '⚠️ Invalid token format';
+                }
+            } else {
+                statusDiv.className = 'status info';
+                statusDiv.textContent = 'Not logged in. Click a login button above to start.';
+                tokenDisplay.style.display = 'none';
+            }
+        }
+        
+        function showStatus(type, message, elementId = 'tokenStatus') {
+            const statusDiv = document.getElementById(elementId);
+            statusDiv.className = `status ${type}`;
+            statusDiv.textContent = message;
+            statusDiv.style.display = 'block';
+            
+            // Auto-hide after 5 seconds
+            setTimeout(() => {
+                statusDiv.style.display = 'none';
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
