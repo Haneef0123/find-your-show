@@ -13,6 +13,16 @@ class Settings(BaseSettings):
     ALLOWED_ORIGINS: str = os.getenv("ALLOWED_ORIGINS", "*")
     APP_ENV: str = os.getenv("APP_ENV", "development")
     
+    # OAuth Settings
+    GOOGLE_CLIENT_ID: str = os.getenv("GOOGLE_CLIENT_ID", "")
+    GOOGLE_CLIENT_SECRET: str = os.getenv("GOOGLE_CLIENT_SECRET", "")
+    GITHUB_CLIENT_ID: str = os.getenv("GITHUB_CLIENT_ID", "")
+    GITHUB_CLIENT_SECRET: str = os.getenv("GITHUB_CLIENT_SECRET", "")
+    OAUTH_REDIRECT_URI: str = os.getenv("OAUTH_REDIRECT_URI", "http://localhost:8000")
+    
+    # Refresh Token Settings
+    REFRESH_TOKEN_EXPIRE_DAYS: int = 30
+    
     @property
     def cors_origins(self) -> List[str]:
         """Parse ALLOWED_ORIGINS into a list"""
@@ -34,3 +44,4 @@ if not settings.TRAKT_CLIENT_ID or not settings.TRAKT_CLIENT_SECRET:
 
 if not settings.FANART_API_KEY:
     raise ValueError("FANART_API_KEY must be set for fetching TV show posters")
+

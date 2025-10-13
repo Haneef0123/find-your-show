@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.api.router import graphql_app
+from app.api.oauth import router as oauth_router
 from app.core.config import settings
 from app.core.logging import setup_logging
 
@@ -22,6 +23,7 @@ app.add_middleware(
 )
 
 app.include_router(graphql_app, prefix="/graphql")
+app.include_router(oauth_router)
 
 @app.get("/")
 async def read_root():
