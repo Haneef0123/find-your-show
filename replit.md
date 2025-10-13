@@ -51,14 +51,24 @@ Time-Fit TV is a full-stack web application that provides personalized TV show r
    - Time-based filtering (episodes that fit available time)
    - Genre filtering (optional) - 14 genres including Action, Comedy, Drama, Sci-Fi, Thriller, etc.
    - Integration with Trakt API (popular endpoint with genre support)
-   - Display show details: name, overview, runtime, poster images
+   - Loading skeletons for better perceived performance during API calls
+   - Clickable show cards for detailed information
 
-3. **Responsive Design**
+3. **Show Details Page**
+   - Comprehensive show information (title, year, overview, ratings)
+   - Full cast list with character names and episode counts
+   - Crew information organized by department (directing, writing, production)
+   - Season breakdown with episode counts and ratings
+   - Network, country, language, and certification details
+   - Links to trailers and official websites
+   - Beautiful responsive design with hero image
+
+4. **Responsive Design**
    - Mobile-first approach
    - Touch-friendly interface
    - Responsive layouts for mobile, tablet, and desktop
 
-4. **SEO Optimization**
+5. **SEO Optimization**
    - Server-side rendering (SSR) support
    - Meta tags and Open Graph support
    - XML sitemap generation
@@ -159,6 +169,16 @@ Time-Fit TV is a full-stack web application that provides personalized TV show r
   - Next.js proxy routes `/api/graphql` to backend at `http://127.0.0.1:8000/graphql`
 
 ## Recent Changes (October 13, 2025)
+- **Added Loading Skeletons & Show Details Page** 📺
+  - Implemented animated skeleton loaders for better perceived performance
+  - Show cards now display loading placeholders during API calls
+  - Created comprehensive show details page at `/show/[id]`
+  - Show cards are now clickable and navigate to details page
+  - Details page includes: full cast, crew by department, season breakdown
+  - Extended Trakt API service with show details, cast/crew, and seasons endpoints
+  - All show data cached for 1 hour for optimal performance
+  - GraphQL schema extended with `showDetails` query and supporting types
+
 - **Added Genre Filtering** 🎬
   - Users can now filter recommendations by genre (14 genres available)
   - Genres: action, adventure, animation, comedy, crime, documentary, drama, fantasy, horror, mystery, romance, science-fiction, thriller

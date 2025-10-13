@@ -31,12 +31,15 @@
 - [ ] Set up application performance monitoring (APM)
 
 ## UI/UX Improvements
-- [ ] Add loading skeletons for better perceived performance
+- [x] Add loading skeletons for better perceived performance
 - [ ] Implement infinite scroll for show lists
 - [ ] Add dark mode toggle
 - [ ] Improve accessibility (ARIA labels, keyboard navigation)
 - [ ] Add animations and micro-interactions
 - [ ] Implement progressive web app (PWA) features (offline support, push notifications)
+
+## Show Information
+- [x] Show details page with full cast, crew, and episode list
 
 ## Data & Analytics
 - [ ] Track user viewing patterns and preferences
