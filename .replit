@@ -56,5 +56,5 @@ externalPort = 8000
 
 [deployment]
 deploymentTarget = "autoscale"
-build = ["sh", "-c", "cd frontend && npm run build"]
-run = ["sh", "-c", "bash start.sh"]
+build = ["bash", "-c", "cd frontend && npm run build"]
+run = ["bash", "start.sh"]
