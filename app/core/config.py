@@ -3,6 +3,7 @@ from pydantic_settings import BaseSettings
 from typing import List
 
 class Settings(BaseSettings):
+    DATABASE_URL: str | None = os.getenv("DATABASE_URL", None)
     TRAKT_CLIENT_ID: str = os.getenv("TRAKT_CLIENT_ID", "")
     TRAKT_CLIENT_SECRET: str = os.getenv("TRAKT_CLIENT_SECRET", "")
     FANART_API_KEY: str = os.getenv("FANART_API_KEY", "")

@@ -1,9 +1,11 @@
 from logging.config import fileConfig
-from sqlalchemy import engine_from_config
 from sqlalchemy import pool
 from alembic import context
 import os
 import sys
+import asyncio
+from sqlalchemy.ext.asyncio import create_async_engine
+from urllib.parse import urlparse, parse_qs, urlencode, urlunparse
 
 # Add the project root directory to the Python path
 sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
@@ -30,8 +32,24 @@ target_metadata = Base.metadata
 # ... etc.
 
 def get_url():
-    """Get database URL from environment variable"""
-    return os.getenv("DATABASE_URL", "postgresql://localhost/timefit_tv")
+    """Return the async database URL for migrations."""
+    url = os.getenv("DATABASE_URL", "postgresql+asyncpg://localhost/timefit_tv")
+    
+    # Remove sslmode parameter as asyncpg uses ssl parameter in connect_args
+    parsed = urlparse(url)
+    query_params = parse_qs(parsed.query)
+    query_params.pop('sslmode', None)
+    new_query = urlencode(query_params, doseq=True)
+    clean_url = urlunparse((
+        parsed.scheme,
+        parsed.netloc,
+        parsed.path,
+        parsed.params,
+        new_query,
+        parsed.fragment
+    ))
+    
+    return clean_url
 
 def run_migrations_offline() -> None:
     """Run migrations in 'offline' mode.
@@ -57,32 +75,28 @@ def run_migrations_offline() -> None:
         context.run_migrations()
 
 
-def run_migrations_online() -> None:
-    """Run migrations in 'online' mode.
-
-    In this scenario we need to create an Engine
-    and associate a connection with the context.
-
-    """
-    configuration = config.get_section(config.config_ini_section)
-    configuration["sqlalchemy.url"] = get_url()
-    
-    connectable = engine_from_config(
-        configuration,
-        prefix="sqlalchemy.",
+async def run_migrations_online() -> None:
+    """Run migrations in 'online' mode using async engine."""
+    connectable = create_async_engine(
+        get_url(),
         poolclass=pool.NullPool,
+        connect_args={"ssl": "require"},
     )
 
-    with connectable.connect() as connection:
-        context.configure(
-            connection=connection, target_metadata=target_metadata
-        )
+    async with connectable.connect() as connection:
+        await connection.run_sync(do_run_migrations)
 
-        with context.begin_transaction():
-            context.run_migrations()
+    await connectable.dispose()
+
+
+def do_run_migrations(connection):
+    context.configure(connection=connection, target_metadata=target_metadata)
+
+    with context.begin_transaction():
+        context.run_migrations()
 
 
 if context.is_offline_mode():
     run_migrations_offline()
 else:
-    run_migrations_online()
+    asyncio.run(run_migrations_online())
