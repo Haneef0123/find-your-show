@@ -42,6 +42,6 @@ COPY . .
 # Expose port (Render uses PORT env variable, defaults to 10000)
 EXPOSE 8000
 
-# Run database migrations and start server
+# Run migration fix, database migrations, and start server
 # Use PORT environment variable from Render, fallback to 8000 for local dev
-CMD ["sh", "-c", "alembic upgrade head && uvicorn main:app --host 0.0.0.0 --port ${PORT:-8000}"]
+CMD ["sh", "-c", "python auto_fix_migrations.py && alembic upgrade head && uvicorn main:app --host 0.0.0.0 --port ${PORT:-8000}"]
