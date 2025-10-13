@@ -21,3 +21,46 @@ export const GET_ME = gql`
     }
   }
 `;
+
+export const GET_SHOW_DETAILS = gql`
+  query GetShowDetails($showId: String!) {
+    showDetails(showId: $showId) {
+      id
+      title
+      year
+      overview
+      runtime
+      network
+      status
+      rating
+      votes
+      genres
+      country
+      language
+      airedEpisodes
+      posterPath
+      trailer
+      homepage
+      certification
+      cast {
+        name
+        character
+        episodeCount
+      }
+      crew {
+        name
+        job
+        department
+        episodeCount
+      }
+      seasons {
+        number
+        title
+        episodeCount
+        airedEpisodes
+        overview
+        rating
+      }
+    }
+  }
+`;

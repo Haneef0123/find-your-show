@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { GET_ME, GET_RECOMMENDATIONS } from "@/lib/graphql/queries";
 import { motion } from "framer-motion";
+import ShowCardSkeleton from "@/components/ShowCardSkeleton";
 
 interface TVShow {
   id: string;
@@ -194,7 +195,15 @@ export default function HomePage() {
           </div>
         </div>
 
-        {shows.length > 0 && (
+        {recsLoading && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {Array.from({ length: 8 }).map((_, index) => (
+              <ShowCardSkeleton key={index} />
+            ))}
+          </div>
+        )}
+
+        {shows.length > 0 && !recsLoading && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -206,7 +215,8 @@ export default function HomePage() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1 }}
-                className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-shadow"
+                onClick={() => router.push(`/show/${show.id}`)}
+                className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-shadow cursor-pointer"
               >
                 <div className="aspect-[2/3] bg-gradient-to-br from-primary to-coral relative overflow-hidden">
                   {show.posterPath ? (
