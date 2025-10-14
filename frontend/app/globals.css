@@ -4,7 +4,8 @@
 
 @layer base {
   body {
-    @apply text-navy-dark;
+    @apply text-slate-900;
+    letter-spacing: -0.01em;
   }
 
   h1,
@@ -13,8 +14,21 @@
   h4,
   h5,
   h6 {
-    font-family: var(--font-poppins), sans-serif;
-    @apply font-bold;
+    font-family: var(--font-inter), sans-serif;
+    @apply font-bold text-dark;
+    letter-spacing: -0.02em;
+  }
+
+  h1 {
+    @apply text-4xl md:text-5xl lg:text-6xl;
+  }
+
+  h2 {
+    @apply text-3xl md:text-4xl lg:text-5xl;
+  }
+
+  h3 {
+    @apply text-2xl md:text-3xl;
   }
 
   /* Smooth scrolling */
@@ -30,11 +44,11 @@
   }
 
   input[type="range"]::-webkit-slider-thumb {
-    @apply appearance-none w-6 h-6 bg-primary rounded-full cursor-pointer shadow-md hover:bg-primary-dark transition-colors;
+    @apply appearance-none w-6 h-6 bg-dark rounded-full cursor-pointer shadow-md hover:bg-dark-light transition-colors;
   }
 
   input[type="range"]::-moz-range-thumb {
-    @apply w-6 h-6 bg-primary rounded-full cursor-pointer border-0 shadow-md hover:bg-primary-dark transition-colors;
+    @apply w-6 h-6 bg-dark rounded-full cursor-pointer border-0 shadow-md hover:bg-dark-light transition-colors;
   }
 
   /* Decorative shapes */

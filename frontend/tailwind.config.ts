@@ -9,39 +9,44 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        primary: {
-          DEFAULT: "#5B8FE5",
-          light: "#7FA8F5",
-          dark: "#3D6FBE",
+        // New minimal professional palette
+        slate: {
+          DEFAULT: "#64748B",
+          light: "#94A3B8",
+          dark: "#475569",
         },
-        coral: {
-          DEFAULT: "#FF9580",
-          light: "#FFB3A0",
-          dark: "#E67760",
+        dark: {
+          DEFAULT: "#1E293B",
+          light: "#334155",
+          dark: "#0F172A",
         },
-        navy: {
-          DEFAULT: "#1E2A47",
-          light: "#2D4366",
-          dark: "#0F1524",
+        mint: {
+          DEFAULT: "#C8E6C9",
+          light: "#E8F5E9",
+          dark: "#A5D6A7",
         },
-        lightblue: {
-          DEFAULT: "#A3D5E8",
-          light: "#C5E5F2",
-          dark: "#7CBFD8",
+        lavender: {
+          DEFAULT: "#D1C4E9",
+          light: "#E1D9F2",
+          dark: "#B39DDB",
         },
-        cream: {
-          DEFAULT: "#F5EFE7",
-          light: "#FBF8F3",
-          dark: "#EAE2D8",
+        rose: {
+          DEFAULT: "#F8BBD0",
+          light: "#FCE4EC",
+          dark: "#F48FB1",
         },
-        peach: {
-          DEFAULT: "#FFB8A8",
-          light: "#FFD0C3",
-          dark: "#FF9E8A",
+        blush: {
+          DEFAULT: "#FDE2E4",
+          light: "#FFF0F1",
+          dark: "#FECDD3",
         },
       },
       fontFamily: {
-        sans: ["Inter", "Poppins", "system-ui", "sans-serif"],
+        sans: ["Inter", "system-ui", "sans-serif"],
+      },
+      letterSpacing: {
+        tighter: "-0.02em",
+        tight: "-0.01em",
       },
       boxShadow: {
         soft: "0 4px 20px rgba(0, 0, 0, 0.08)",

@@ -51,22 +51,34 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-coral/20 via-cream to-primary/20 px-4 py-12 relative overflow-hidden">
-      {/* Decorative background circles */}
-      <div className="absolute top-10 right-20 w-72 h-72 bg-primary/10 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-10 left-20 w-64 h-64 bg-coral/10 rounded-full blur-3xl"></div>
+    <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4 relative">
+      <Link
+        href="/"
+        className="absolute top-4 left-4 px-4 py-2 bg-white hover:bg-gray-50 text-dark border border-gray-200 rounded-lg transition-all text-sm font-medium flex items-center gap-2"
+      >
+        <svg
+          className="w-4 h-4"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={2}
+            d="M10 19l-7-7m0 0l7-7m-7 7h18"
+          />
+        </svg>
+        Back to Home
+      </Link>
 
-      <div className="w-full max-w-md relative z-10">
-        <div className="bg-white rounded-3xl shadow-large p-8 md:p-10 relative overflow-hidden">
-          {/* Decorative elements inside card */}
-          <div className="absolute top-0 right-0 w-40 h-40 bg-coral/20 rounded-full -translate-y-1/2 translate-x-1/2"></div>
-          <div className="absolute bottom-0 left-0 w-28 h-28 bg-lightblue/20 rounded-full translate-y-1/2 -translate-x-1/2"></div>
-
-          <div className="text-center mb-8 relative z-10">
-            <h1 className="text-3xl md:text-4xl font-bold text-navy mb-3">
+      <div className="w-full max-w-md">
+        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 md:p-10">
+          <div className="text-center mb-8">
+            <h1 className="text-3xl md:text-4xl font-bold text-dark mb-2 tracking-tight">
               Create Account
             </h1>
-            <p className="text-gray-600 text-lg">Join Time-Fit TV today</p>
+            <p className="text-slate-600">Join Time-Fit TV today</p>
           </div>
 
           {error && (
@@ -82,7 +94,7 @@ export default function RegisterPage() {
             <div>
               <label
                 htmlFor="username"
-                className="block text-base font-bold text-navy mb-3"
+                className="block text-sm font-semibold text-dark mb-2"
               >
                 Username
               </label>
@@ -90,11 +102,11 @@ export default function RegisterPage() {
                 {...register("username")}
                 type="text"
                 id="username"
-                className="w-full px-5 py-4 rounded-2xl border-2 border-gray-200 focus:border-primary focus:outline-none transition-all bg-gray-50 focus:bg-white text-base"
+                className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-dark focus:ring-1 focus:ring-dark focus:outline-none transition-all"
                 placeholder="johndoe"
               />
               {errors.username && (
-                <p className="mt-2 text-sm text-red-600 font-medium">
+                <p className="mt-1 text-sm text-red-600">
                   {errors.username.message}
                 </p>
               )}
@@ -103,7 +115,7 @@ export default function RegisterPage() {
             <div>
               <label
                 htmlFor="email"
-                className="block text-base font-bold text-navy mb-3"
+                className="block text-sm font-semibold text-dark mb-2"
               >
                 Email Address
               </label>
@@ -111,11 +123,11 @@ export default function RegisterPage() {
                 {...register("email")}
                 type="email"
                 id="email"
-                className="w-full px-5 py-4 rounded-2xl border-2 border-gray-200 focus:border-primary focus:outline-none transition-all bg-gray-50 focus:bg-white text-base"
+                className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-dark focus:ring-1 focus:ring-dark focus:outline-none transition-all"
                 placeholder="you@example.com"
               />
               {errors.email && (
-                <p className="mt-2 text-sm text-red-600 font-medium">
+                <p className="mt-1 text-sm text-red-600">
                   {errors.email.message}
                 </p>
               )}
@@ -124,7 +136,7 @@ export default function RegisterPage() {
             <div>
               <label
                 htmlFor="password"
-                className="block text-base font-bold text-navy mb-3"
+                className="block text-sm font-semibold text-dark mb-2"
               >
                 Password
               </label>
@@ -132,11 +144,11 @@ export default function RegisterPage() {
                 {...register("password")}
                 type="password"
                 id="password"
-                className="w-full px-5 py-4 rounded-2xl border-2 border-gray-200 focus:border-primary focus:outline-none transition-all bg-gray-50 focus:bg-white text-base"
+                className="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-dark focus:ring-1 focus:ring-dark focus:outline-none transition-all"
                 placeholder="••••••••"
               />
               {errors.password && (
-                <p className="mt-2 text-sm text-red-600 font-medium">
+                <p className="mt-1 text-sm text-red-600">
                   {errors.password.message}
                 </p>
               )}
@@ -145,44 +157,21 @@ export default function RegisterPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-gradient-to-r from-coral to-coral-dark hover:from-coral-dark hover:to-primary text-white font-bold py-4 px-6 rounded-2xl transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-medium hover:shadow-large text-base"
+              className="w-full bg-dark hover:bg-dark-light text-white font-medium py-3.5 px-6 rounded-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {loading ? "Creating account..." : "Create Account"}
             </button>
           </form>
 
-          <p className="mt-8 text-center text-sm text-gray-600 relative z-10">
+          <p className="mt-6 text-center text-sm text-slate-600">
             Already have an account?{" "}
             <Link
               href="/login"
-              className="text-primary hover:text-primary-dark font-bold text-base"
+              className="text-dark hover:text-dark-light font-semibold"
             >
               Sign in
             </Link>
           </p>
-        </div>
-
-        {/* Back to home link */}
-        <div className="text-center mt-6">
-          <Link
-            href="/"
-            className="text-navy hover:text-primary font-semibold inline-flex items-center gap-2 transition-colors"
-          >
-            <svg
-              className="w-5 h-5"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M10 19l-7-7m0 0l7-7m-7 7h18"
-              />
-            </svg>
-            Back to Home
-          </Link>
         </div>
       </div>
     </div>

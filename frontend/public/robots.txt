@@ -1,5 +1,11 @@
+# Find Your Show - Robots.txt
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /admin/
 
-Sitemap: https://your-domain.com/sitemap.xml
+# Crawl-delay for better server performance
+Crawl-delay: 1
+
+# Sitemap location
+Sitemap: https://findyourshow.com/sitemap.xml
