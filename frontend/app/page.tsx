@@ -95,7 +95,7 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
           <div className="flex justify-between items-center">
             <div className="text-2xl md:text-3xl font-bold text-dark tracking-tight">
-              Find Your Show
+              Find your show
             </div>
             <div className="flex items-center gap-3">
               {hasToken && userData?.me ? (
@@ -141,7 +141,7 @@ export default function HomePage() {
           className="text-center mb-16"
         >
           <h1 className="text-4xl md:text-6xl font-bold text-dark mb-6 tracking-tight">
-            Find TV Shows That Match Your Schedule
+            Shows that match your schedule
           </h1>
           <p className="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed">
             Tell us how much time you have, and we'll recommend the perfect TV
