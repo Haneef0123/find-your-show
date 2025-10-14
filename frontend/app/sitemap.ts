@@ -1,24 +1,27 @@
-import { MetadataRoute } from 'next'
- 
+import { MetadataRoute } from "next";
+
 export default function sitemap(): MetadataRoute.Sitemap {
+  const baseUrl =
+    process.env.NEXT_PUBLIC_SITE_URL || "https://findyourshow.com";
+
   return [
     {
-      url: 'https://your-domain.com',
+      url: baseUrl,
       lastModified: new Date(),
-      changeFrequency: 'daily',
+      changeFrequency: "daily",
       priority: 1,
     },
     {
-      url: 'https://your-domain.com/login',
+      url: `${baseUrl}/login`,
       lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
+      changeFrequency: "monthly",
+      priority: 0.5,
     },
     {
-      url: 'https://your-domain.com/register',
+      url: `${baseUrl}/register`,
       lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
+      changeFrequency: "monthly",
+      priority: 0.5,
     },
-  ]
+  ];
 }

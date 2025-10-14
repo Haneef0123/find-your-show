@@ -63,10 +63,10 @@ export default function ShowDetailsPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-cream">
+      <div className="min-h-screen bg-white">
         <div className="max-w-7xl mx-auto px-4 py-8">
           <div className="animate-pulse">
-            <div className="h-96 bg-gray-200 rounded-xl mb-6" />
+            <div className="h-96 bg-gray-100 rounded-xl mb-6" />
             <div className="h-8 bg-gray-200 rounded w-2/3 mb-4" />
             <div className="h-4 bg-gray-200 rounded w-full mb-2" />
             <div className="h-4 bg-gray-200 rounded w-5/6" />
@@ -78,13 +78,26 @@ export default function ShowDetailsPage() {
 
   if (error || !data?.showDetails) {
     return (
-      <div className="min-h-screen bg-cream flex items-center justify-center">
+      <div className="min-h-screen bg-white flex items-center justify-center">
         <div className="text-center">
-          <h1 className="text-2xl font-bold text-navy mb-4">Show Not Found</h1>
+          <h1 className="text-2xl font-bold text-dark mb-4">Show Not Found</h1>
           <button
             onClick={() => router.push("/")}
-            className="px-6 py-3 bg-primary text-white rounded-lg hover:bg-opacity-90 transition-colors"
+            className="px-6 py-3 bg-dark text-white rounded-lg hover:bg-dark-light transition-all"
           >
+            <svg
+              className="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M10 19l-7-7m0 0l7-7m-7 7h18"
+              />
+            </svg>
             Back to Home
           </button>
         </div>
@@ -95,55 +108,74 @@ export default function ShowDetailsPage() {
   const show: ShowDetails = data.showDetails;
 
   return (
-    <div className="min-h-screen bg-cream">
+    <div className="min-h-screen bg-white">
       <button
         onClick={() => router.push("/")}
-        className="fixed top-4 left-4 z-50 px-4 py-2 bg-white rounded-lg shadow-lg hover:shadow-xl transition-shadow text-navy font-semibold"
+        className="fixed flex items-center gap-2 top-4 left-4 z-50 px-5 py-2 bg-white rounded-lg shadow-sm border border-gray-100 hover:shadow-md transition-all text-dark font-medium"
       >
-        ← Back
+        <svg
+          className="w-5 h-5 group-hover:-translate-x-1 transition-transform"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={2}
+            d="M10 19l-7-7m0 0l7-7m-7 7h18"
+          />
+        </svg>
+        Back
       </button>
 
-      <div className="relative h-96 bg-gradient-to-br from-primary to-coral">
+      <div className="relative h-96 bg-gradient-to-br from-slate-100 to-slate-200">
         {show.posterPath ? (
           <Image
             src={show.posterPath}
             alt={show.title}
             fill
-            className="object-cover opacity-30"
+            className="object-cover opacity-20"
             priority
           />
         ) : (
           <div className="w-full h-full flex items-center justify-center">
-            <span className="text-white text-8xl opacity-50">📺</span>
+            <span className="text-slate-300 text-8xl opacity-50">📺</span>
           </div>
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-navy/80 to-transparent" />
-        
+        <div className="absolute inset-0 bg-gradient-to-t from-dark/90 to-transparent" />
+
         <div className="absolute bottom-0 left-0 right-0 p-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             className="max-w-7xl mx-auto"
           >
-            <h1 className="text-4xl md:text-5xl font-bold text-white mb-2">
-              {show.title} {show.year && <span className="text-coral">({show.year})</span>}
+            <h1 className="text-4xl md:text-5xl font-bold text-white mb-3 tracking-tight">
+              {show.title}{" "}
+              {show.year && <span className="text-rose">({show.year})</span>}
             </h1>
-            <div className="flex flex-wrap gap-2 items-center text-white/90">
+            {show.year && (
+              <p className="text-2xl md:text-3xl text-coral font-bold mb-6">
+                ({show.year})
+              </p>
+            )}
+            <div className="flex flex-wrap gap-3 items-center">
               {show.rating > 0 && (
-                <span className="bg-coral px-3 py-1 rounded-full text-sm font-semibold">
+                <span className="bg-rose px-3 py-1.5 rounded-full text-sm font-medium">
                   ⭐ {show.rating.toFixed(1)}
                 </span>
               )}
-              <span className="bg-white/20 px-3 py-1 rounded-full text-sm">
+              <span className="bg-white/20 px-3 py-1.5 rounded-full text-sm font-medium">
                 {show.runtime} min
               </span>
               {show.status && (
-                <span className="bg-white/20 px-3 py-1 rounded-full text-sm capitalize">
+                <span className="bg-white/20 px-3 py-1.5 rounded-full text-sm font-medium capitalize">
                   {show.status}
                 </span>
               )}
               {show.network && (
-                <span className="bg-white/20 px-3 py-1 rounded-full text-sm">
+                <span className="bg-white/20 px-3 py-1.5 rounded-full text-sm font-medium">
                   {show.network}
                 </span>
               )}
@@ -152,17 +184,17 @@ export default function ShowDetailsPage() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 py-8">
+      <div className="max-w-7xl mx-auto px-4 py-12">
         <div className="space-y-8">
           {show.overview && (
             <motion.section
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
-              className="bg-white rounded-xl p-6 shadow-lg"
+              className="bg-white rounded-xl p-8 shadow-sm border border-gray-100"
             >
-              <h2 className="text-2xl font-bold text-navy mb-4">Overview</h2>
-              <p className="text-gray-700 leading-relaxed">{show.overview}</p>
+              <h2 className="text-2xl font-bold text-dark mb-4">Overview</h2>
+              <p className="text-slate-600 leading-relaxed">{show.overview}</p>
             </motion.section>
           )}
 
@@ -171,14 +203,14 @@ export default function ShowDetailsPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
-              className="bg-white rounded-xl p-6 shadow-lg"
+              className="bg-white rounded-xl p-8 shadow-sm border border-gray-100"
             >
-              <h2 className="text-2xl font-bold text-navy mb-4">Genres</h2>
+              <h2 className="text-2xl font-bold text-dark mb-4">Genres</h2>
               <div className="flex flex-wrap gap-2">
                 {show.genres.map((genre) => (
                   <span
                     key={genre}
-                    className="bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-semibold capitalize"
+                    className="bg-lavender text-dark px-4 py-2 rounded-full text-sm font-medium capitalize"
                   >
                     {genre}
                   </span>
@@ -191,44 +223,58 @@ export default function ShowDetailsPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
-            className="bg-white rounded-xl p-6 shadow-lg"
+            className="bg-white rounded-xl p-8 shadow-sm border border-gray-100"
           >
-            <h2 className="text-2xl font-bold text-navy mb-4">Info</h2>
-            <div className="space-y-3">
+            <h2 className="text-2xl font-bold text-dark mb-6">Info</h2>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
               {show.airedEpisodes > 0 && (
                 <div>
-                  <p className="text-sm text-gray-500">Episodes</p>
-                  <p className="font-semibold text-navy">{show.airedEpisodes}</p>
+                  <p className="text-sm text-slate-500 mb-1">Episodes</p>
+                  <p className="font-semibold text-dark text-lg">
+                    {show.airedEpisodes}
+                  </p>
                 </div>
               )}
               {show.country && (
                 <div>
-                  <p className="text-sm text-gray-500">Country</p>
-                  <p className="font-semibold text-navy">{show.country}</p>
+                  <p className="text-sm text-slate-500 mb-1">Country</p>
+                  <p className="font-semibold text-dark text-lg">
+                    {show.country}
+                  </p>
                 </div>
               )}
               {show.language && (
                 <div>
-                  <p className="text-sm text-gray-500">Language</p>
-                  <p className="font-semibold text-navy capitalize">{show.language}</p>
+                  <p className="text-sm text-slate-500 mb-1">Language</p>
+                  <p className="font-semibold text-dark text-lg capitalize">
+                    {show.language}
+                  </p>
                 </div>
               )}
               {show.certification && (
                 <div>
-                  <p className="text-sm text-gray-500">Rating</p>
-                  <p className="font-semibold text-navy">{show.certification}</p>
+                  <p className="text-sm text-slate-500 mb-1">Rating</p>
+                  <p className="font-semibold text-dark text-lg">
+                    {show.certification}
+                  </p>
                 </div>
               )}
             </div>
-            
+
             {(show.trailer || show.homepage) && (
-              <div className="mt-6 space-y-2">
+              <div
+                className={`mt-8 grid gap-3 ${
+                  show.trailer && show.homepage
+                    ? "grid-cols-1 md:grid-cols-2"
+                    : "grid-cols-1"
+                }`}
+              >
                 {show.trailer && (
                   <a
                     href={show.trailer}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block w-full px-4 py-2 bg-coral text-white text-center rounded-lg hover:bg-opacity-90 transition-colors font-semibold"
+                    className="block w-full px-4 py-3 bg-dark text-white text-center rounded-lg hover:bg-dark-light transition-all font-medium"
                   >
                     Watch Trailer
                   </a>
@@ -238,7 +284,11 @@ export default function ShowDetailsPage() {
                     href={show.homepage}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block w-full px-4 py-2 bg-primary text-white text-center rounded-lg hover:bg-opacity-90 transition-colors font-semibold"
+                    className={`block w-full px-4 py-3 text-center rounded-lg transition-all font-medium ${
+                      show.trailer
+                        ? "bg-white text-dark border border-gray-200 hover:bg-gray-50"
+                        : "bg-dark text-white hover:bg-dark-light"
+                    }`}
                   >
                     Official Website
                   </a>
@@ -252,33 +302,33 @@ export default function ShowDetailsPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 }}
-              className="bg-white rounded-xl p-6 shadow-lg"
+              className="bg-white rounded-xl p-8 shadow-sm border border-gray-100"
             >
-              <h2 className="text-2xl font-bold text-navy mb-4">
+              <h2 className="text-2xl font-bold text-dark mb-6">
                 Seasons ({show.seasons.length})
               </h2>
-              <div className="space-y-3">
+              <div className="space-y-4">
                 {show.seasons.map((season) => (
                   <div
                     key={season.number}
-                    className="border-2 border-gray-100 rounded-lg p-4 hover:border-primary transition-colors"
+                    className="border border-gray-100 rounded-lg p-5 hover:border-dark/20 transition-all"
                   >
-                    <div className="flex justify-between items-start mb-2">
-                      <h3 className="font-bold text-navy">
+                    <div className="flex justify-between items-start gap-2 mb-2">
+                      <h3 className="font-bold text-dark flex-1 min-w-0">
                         Season {season.number}
-                        {season.title && `: ${season.title}`}
                       </h3>
                       {season.rating > 0 && (
-                        <span className="text-coral text-sm font-semibold">
+                        <span className="bg-rose px-2 py-1 md:px-3 md:py-1.5 rounded-full text-xs font-medium text-dark flex-shrink-0 whitespace-nowrap">
                           ⭐ {season.rating.toFixed(1)}
                         </span>
                       )}
                     </div>
-                    <p className="text-sm text-gray-600">
-                      {season.airedEpisodes} / {season.episodeCount} episodes aired
+                    <p className="text-sm text-slate-600">
+                      {season.airedEpisodes} / {season.episodeCount} episodes
+                      aired
                     </p>
                     {season.overview && (
-                      <p className="text-sm text-gray-500 mt-2 line-clamp-2">
+                      <p className="text-sm text-slate-500 mt-2 line-clamp-2">
                         {season.overview}
                       </p>
                     )}
@@ -293,19 +343,25 @@ export default function ShowDetailsPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5 }}
-              className="bg-white rounded-xl p-6 shadow-lg"
+              className="bg-white rounded-xl p-8 shadow-sm border border-gray-100"
             >
-              <h2 className="text-2xl font-bold text-navy mb-4">Cast</h2>
+              <h2 className="text-2xl font-bold text-dark mb-6">Cast</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {show.cast.slice(0, 10).map((member, index) => (
                   <div key={index} className="flex items-start space-x-3">
-                    <div className="flex-shrink-0 w-10 h-10 bg-gradient-to-br from-primary to-coral rounded-full flex items-center justify-center text-white font-bold">
+                    <div className="flex-shrink-0 w-10 h-10 bg-gradient-to-br from-lavender to-mint rounded-full flex items-center justify-center text-dark font-bold">
                       {member.name.charAt(0)}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="font-semibold text-navy truncate">{member.name}</p>
-                      <p className="text-sm text-gray-600 truncate">{member.character}</p>
-                      <p className="text-xs text-gray-400">{member.episodeCount} episodes</p>
+                      <p className="font-semibold text-dark truncate">
+                        {member.name}
+                      </p>
+                      <p className="text-sm text-slate-600 truncate">
+                        {member.character}
+                      </p>
+                      <p className="text-xs text-slate-400">
+                        {member.episodeCount} episodes
+                      </p>
                     </div>
                   </div>
                 ))}
@@ -318,15 +374,17 @@ export default function ShowDetailsPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6 }}
-              className="bg-white rounded-xl p-6 shadow-lg"
+              className="bg-white rounded-xl p-8 shadow-sm border border-gray-100"
             >
-              <h2 className="text-2xl font-bold text-navy mb-4">Crew</h2>
+              <h2 className="text-2xl font-bold text-dark mb-6">Crew</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {show.crew.map((member, index) => (
-                  <div key={index} className="border-l-4 border-coral pl-4">
-                    <p className="font-semibold text-navy">{member.name}</p>
-                    <p className="text-sm text-gray-600">{member.job}</p>
-                    <p className="text-xs text-gray-400">{member.department}</p>
+                  <div key={index} className="border-l-4 border-rose pl-4">
+                    <p className="font-semibold text-dark">{member.name}</p>
+                    <p className="text-sm text-slate-600">{member.job}</p>
+                    <p className="text-xs text-slate-400">
+                      {member.department}
+                    </p>
                   </div>
                 ))}
               </div>

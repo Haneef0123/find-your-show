@@ -9,29 +9,49 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        primary: {
-          DEFAULT: "#5B8DBE",
-          light: "#8AB4D7",
-          dark: "#3D6B9E",
+        // New minimal professional palette
+        slate: {
+          DEFAULT: "#64748B",
+          light: "#94A3B8",
+          dark: "#475569",
         },
-        coral: {
-          DEFAULT: "#F4A89E",
-          light: "#F7C4BC",
-          dark: "#E88476",
+        dark: {
+          DEFAULT: "#1E293B",
+          light: "#334155",
+          dark: "#0F172A",
         },
-        navy: {
-          DEFAULT: "#1E3A5F",
-          light: "#2D4F7F",
-          dark: "#0F1D30",
+        mint: {
+          DEFAULT: "#C8E6C9",
+          light: "#E8F5E9",
+          dark: "#A5D6A7",
         },
-        cream: {
-          DEFAULT: "#F5F1E8",
-          light: "#FDFCF9",
-          dark: "#E8E4DB",
+        lavender: {
+          DEFAULT: "#D1C4E9",
+          light: "#E1D9F2",
+          dark: "#B39DDB",
+        },
+        rose: {
+          DEFAULT: "#F8BBD0",
+          light: "#FCE4EC",
+          dark: "#F48FB1",
+        },
+        blush: {
+          DEFAULT: "#FDE2E4",
+          light: "#FFF0F1",
+          dark: "#FECDD3",
         },
       },
       fontFamily: {
-        sans: ["Inter", "Poppins", "system-ui", "sans-serif"],
+        sans: ["Inter", "system-ui", "sans-serif"],
+      },
+      letterSpacing: {
+        tighter: "-0.02em",
+        tight: "-0.01em",
+      },
+      boxShadow: {
+        soft: "0 4px 20px rgba(0, 0, 0, 0.08)",
+        medium: "0 8px 30px rgba(0, 0, 0, 0.12)",
+        large: "0 12px 40px rgba(0, 0, 0, 0.15)",
       },
     },
   },
