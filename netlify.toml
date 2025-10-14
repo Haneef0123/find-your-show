@@ -1,0 +1,9 @@
+# Netlify configuration for Next.js deployment
+[build]
+  base = "frontend"
+  command = "npm run build"
+
+# Next.js runtime - this plugin handles everything automatically
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
