@@ -1,211 +1,127 @@
 "use client";
 
 import { useQuery } from "@apollo/client";
-import { useParams, useRouter } from "next/navigation";
-import Image from "next/image";
+import { useParams } from "next/navigation";
 import { GET_SHOW_DETAILS } from "@/lib/graphql/queries";
-import { motion } from "framer-motion";
+import { BackButton } from "@/components/ui";
+import { InfoCard } from "@/components/InfoCard";
+import { ShowHeader } from "@/components/ShowHeader";
+import { useNavigation } from "@/hooks";
+import { useMemo, useCallback } from "react";
+import type { CastMember, CrewMember, Season, ShowDetails } from "@/types";
 
-interface CastMember {
-  name: string;
-  character: string;
-  episodeCount: number;
-}
+const LoadingSkeleton = () => (
+  <div className="min-h-screen bg-white">
+    <div className="max-w-7xl mx-auto px-4 py-8">
+      <div className="animate-pulse">
+        <div className="h-96 bg-gray-100 rounded-xl mb-6" />
+        <div className="h-8 bg-gray-200 rounded w-2/3 mb-4" />
+        <div className="h-4 bg-gray-200 rounded w-full mb-2" />
+        <div className="h-4 bg-gray-200 rounded w-5/6" />
+      </div>
+    </div>
+  </div>
+);
 
-interface CrewMember {
-  name: string;
-  job: string;
-  department: string;
-  episodeCount: number;
-}
+const ErrorState = ({ onGoHome }: { onGoHome: () => void }) => (
+  <div className="min-h-screen bg-white flex items-center justify-center">
+    <div className="text-center">
+      <h1 className="text-2xl font-bold text-dark mb-4">Show Not Found</h1>
+      <BackButton onClick={onGoHome} />
+    </div>
+  </div>
+);
 
-interface Season {
-  number: number;
-  title: string | null;
-  episodeCount: number;
-  airedEpisodes: number;
-  overview: string | null;
-  rating: number;
-}
+const CastMemberCard = ({ member }: { member: CastMember }) => (
+  <div className="flex items-start space-x-3">
+    <div className="flex-shrink-0 w-10 h-10 bg-gradient-to-br from-lavender to-mint rounded-full flex items-center justify-center text-dark font-bold">
+      {member.name.charAt(0)}
+    </div>
+    <div className="flex-1 min-w-0">
+      <p className="font-semibold text-dark truncate">{member.name}</p>
+      <p className="text-sm text-slate-600 truncate">{member.character}</p>
+      <p className="text-xs text-slate-400">{member.episodeCount} episodes</p>
+    </div>
+  </div>
+);
 
-interface ShowDetails {
-  id: string;
-  title: string;
-  year: number | null;
-  overview: string | null;
-  runtime: number;
-  network: string | null;
-  status: string | null;
-  rating: number;
-  votes: number;
-  genres: string[];
-  country: string | null;
-  language: string | null;
-  airedEpisodes: number;
-  posterPath: string | null;
-  trailer: string | null;
-  homepage: string | null;
-  certification: string | null;
-  cast: CastMember[];
-  crew: CrewMember[];
-  seasons: Season[];
-}
+const CrewMemberCard = ({ member }: { member: CrewMember }) => (
+  <div className="border-l-4 border-rose pl-4">
+    <p className="font-semibold text-dark">{member.name}</p>
+    <p className="text-sm text-slate-600">{member.job}</p>
+    <p className="text-xs text-slate-400">{member.department}</p>
+  </div>
+);
+
+const SeasonCard = ({ season }: { season: Season }) => (
+  <div className="border border-gray-100 rounded-lg p-5 hover:border-dark/20 transition-all">
+    <div className="flex justify-between items-start gap-2 mb-2">
+      <h3 className="font-bold text-dark flex-1 min-w-0">
+        Season {season.number}
+      </h3>
+      {season.rating > 0 && (
+        <span className="bg-rose px-2 py-1 md:px-3 md:py-1.5 rounded-full text-xs font-medium text-dark flex-shrink-0 whitespace-nowrap">
+          ⭐ {season.rating.toFixed(1)}
+        </span>
+      )}
+    </div>
+    <p className="text-sm text-slate-600">
+      {season.airedEpisodes} / {season.episodeCount} episodes aired
+    </p>
+    {season.overview && (
+      <p className="text-sm text-slate-500 mt-2 line-clamp-2">
+        {season.overview}
+      </p>
+    )}
+  </div>
+);
 
 export default function ShowDetailsPage() {
   const params = useParams();
-  const router = useRouter();
   const showId = params.id as string;
+  const { navigateToHome } = useNavigation();
 
   const { data, loading, error } = useQuery(GET_SHOW_DETAILS, {
     variables: { showId },
     skip: !showId,
   });
 
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-white">
-        <div className="max-w-7xl mx-auto px-4 py-8">
-          <div className="animate-pulse">
-            <div className="h-96 bg-gray-100 rounded-xl mb-6" />
-            <div className="h-8 bg-gray-200 rounded w-2/3 mb-4" />
-            <div className="h-4 bg-gray-200 rounded w-full mb-2" />
-            <div className="h-4 bg-gray-200 rounded w-5/6" />
-          </div>
-        </div>
-      </div>
-    );
-  }
+  const show: ShowDetails | null = useMemo(
+    () => data?.showDetails || null,
+    [data]
+  );
 
-  if (error || !data?.showDetails) {
-    return (
-      <div className="min-h-screen bg-white flex items-center justify-center">
-        <div className="text-center">
-          <h1 className="text-2xl font-bold text-dark mb-4">Show Not Found</h1>
-          <button
-            onClick={() => router.push("/")}
-            className="px-6 py-3 bg-dark text-white rounded-lg hover:bg-dark-light transition-all"
-          >
-            <svg
-              className="w-5 h-5"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M10 19l-7-7m0 0l7-7m-7 7h18"
-              />
-            </svg>
-            Back to Home
-          </button>
-        </div>
-      </div>
-    );
-  }
+  const handleGoHome = useCallback(() => {
+    navigateToHome();
+  }, [navigateToHome]);
 
-  const show: ShowDetails = data.showDetails;
+  if (loading) return <LoadingSkeleton />;
+  if (error || !show) return <ErrorState onGoHome={handleGoHome} />;
 
   return (
     <div className="min-h-screen bg-white">
-      <button
-        onClick={() => router.push("/")}
-        className="fixed flex items-center gap-2 top-4 left-4 z-50 px-5 py-2 bg-white rounded-lg shadow-sm border border-gray-100 hover:shadow-md transition-all text-dark font-medium"
-      >
-        <svg
-          className="w-5 h-5 group-hover:-translate-x-1 transition-transform"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="M10 19l-7-7m0 0l7-7m-7 7h18"
-          />
-        </svg>
-        Back
-      </button>
+      <BackButton onClick={handleGoHome} variant="fixed" />
 
-      <div className="relative h-96 bg-gradient-to-br from-slate-100 to-slate-200">
-        {show.posterPath ? (
-          <Image
-            src={show.posterPath}
-            alt={show.title}
-            fill
-            className="object-cover opacity-20"
-            priority
-          />
-        ) : (
-          <div className="w-full h-full flex items-center justify-center">
-            <span className="text-slate-300 text-8xl opacity-50">📺</span>
-          </div>
-        )}
-        <div className="absolute inset-0 bg-gradient-to-t from-dark/90 to-transparent" />
-
-        <div className="absolute bottom-0 left-0 right-0 p-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="max-w-7xl mx-auto"
-          >
-            <h1 className="text-4xl md:text-5xl font-bold text-white mb-3 tracking-tight">
-              {show.title}{" "}
-              {show.year && <span className="text-rose">({show.year})</span>}
-            </h1>
-            {show.year && (
-              <p className="text-2xl md:text-3xl text-coral font-bold mb-6">
-                ({show.year})
-              </p>
-            )}
-            <div className="flex flex-wrap gap-3 items-center">
-              {show.rating > 0 && (
-                <span className="bg-rose px-3 py-1.5 rounded-full text-sm font-medium">
-                  ⭐ {show.rating.toFixed(1)}
-                </span>
-              )}
-              <span className="bg-white/20 px-3 py-1.5 rounded-full text-sm font-medium">
-                {show.runtime} min
-              </span>
-              {show.status && (
-                <span className="bg-white/20 px-3 py-1.5 rounded-full text-sm font-medium capitalize">
-                  {show.status}
-                </span>
-              )}
-              {show.network && (
-                <span className="bg-white/20 px-3 py-1.5 rounded-full text-sm font-medium">
-                  {show.network}
-                </span>
-              )}
-            </div>
-          </motion.div>
-        </div>
-      </div>
+      <ShowHeader
+        title={show.title}
+        year={show.year}
+        posterPath={show.posterPath}
+        rating={show.rating}
+        runtime={show.runtime}
+        status={show.status}
+        network={show.network}
+      />
 
       <div className="max-w-7xl mx-auto px-4 py-12">
         <div className="space-y-8">
           {show.overview && (
-            <motion.section
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              className="bg-white rounded-xl p-8 shadow-sm border border-gray-100"
-            >
-              <h2 className="text-2xl font-bold text-dark mb-4">Overview</h2>
+            <InfoCard title="Overview" delay={0.1}>
               <p className="text-slate-600 leading-relaxed">{show.overview}</p>
-            </motion.section>
+            </InfoCard>
           )}
 
           {show.genres.length > 0 && (
-            <motion.section
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="bg-white rounded-xl p-8 shadow-sm border border-gray-100"
-            >
-              <h2 className="text-2xl font-bold text-dark mb-4">Genres</h2>
+            <InfoCard title="Genres" delay={0.2}>
               <div className="flex flex-wrap gap-2">
                 {show.genres.map((genre) => (
                   <span
@@ -216,16 +132,10 @@ export default function ShowDetailsPage() {
                   </span>
                 ))}
               </div>
-            </motion.section>
+            </InfoCard>
           )}
 
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 }}
-            className="bg-white rounded-xl p-8 shadow-sm border border-gray-100"
-          >
-            <h2 className="text-2xl font-bold text-dark mb-6">Info</h2>
+          <InfoCard title="Info" delay={0.3}>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
               {show.airedEpisodes > 0 && (
                 <div>
@@ -295,100 +205,36 @@ export default function ShowDetailsPage() {
                 )}
               </div>
             )}
-          </motion.section>
+          </InfoCard>
 
           {show.seasons.length > 0 && (
-            <motion.section
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-              className="bg-white rounded-xl p-8 shadow-sm border border-gray-100"
-            >
-              <h2 className="text-2xl font-bold text-dark mb-6">
-                Seasons ({show.seasons.length})
-              </h2>
+            <InfoCard title={`Seasons (${show.seasons.length})`} delay={0.4}>
               <div className="space-y-4">
                 {show.seasons.map((season) => (
-                  <div
-                    key={season.number}
-                    className="border border-gray-100 rounded-lg p-5 hover:border-dark/20 transition-all"
-                  >
-                    <div className="flex justify-between items-start gap-2 mb-2">
-                      <h3 className="font-bold text-dark flex-1 min-w-0">
-                        Season {season.number}
-                      </h3>
-                      {season.rating > 0 && (
-                        <span className="bg-rose px-2 py-1 md:px-3 md:py-1.5 rounded-full text-xs font-medium text-dark flex-shrink-0 whitespace-nowrap">
-                          ⭐ {season.rating.toFixed(1)}
-                        </span>
-                      )}
-                    </div>
-                    <p className="text-sm text-slate-600">
-                      {season.airedEpisodes} / {season.episodeCount} episodes
-                      aired
-                    </p>
-                    {season.overview && (
-                      <p className="text-sm text-slate-500 mt-2 line-clamp-2">
-                        {season.overview}
-                      </p>
-                    )}
-                  </div>
+                  <SeasonCard key={season.number} season={season} />
                 ))}
               </div>
-            </motion.section>
+            </InfoCard>
           )}
 
           {show.cast.length > 0 && (
-            <motion.section
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5 }}
-              className="bg-white rounded-xl p-8 shadow-sm border border-gray-100"
-            >
-              <h2 className="text-2xl font-bold text-dark mb-6">Cast</h2>
+            <InfoCard title="Cast" delay={0.5}>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {show.cast.slice(0, 10).map((member, index) => (
-                  <div key={index} className="flex items-start space-x-3">
-                    <div className="flex-shrink-0 w-10 h-10 bg-gradient-to-br from-lavender to-mint rounded-full flex items-center justify-center text-dark font-bold">
-                      {member.name.charAt(0)}
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <p className="font-semibold text-dark truncate">
-                        {member.name}
-                      </p>
-                      <p className="text-sm text-slate-600 truncate">
-                        {member.character}
-                      </p>
-                      <p className="text-xs text-slate-400">
-                        {member.episodeCount} episodes
-                      </p>
-                    </div>
-                  </div>
+                  <CastMemberCard key={index} member={member} />
                 ))}
               </div>
-            </motion.section>
+            </InfoCard>
           )}
 
           {show.crew.length > 0 && (
-            <motion.section
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6 }}
-              className="bg-white rounded-xl p-8 shadow-sm border border-gray-100"
-            >
-              <h2 className="text-2xl font-bold text-dark mb-6">Crew</h2>
+            <InfoCard title="Crew" delay={0.6}>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {show.crew.map((member, index) => (
-                  <div key={index} className="border-l-4 border-rose pl-4">
-                    <p className="font-semibold text-dark">{member.name}</p>
-                    <p className="text-sm text-slate-600">{member.job}</p>
-                    <p className="text-xs text-slate-400">
-                      {member.department}
-                    </p>
-                  </div>
+                  <CrewMemberCard key={index} member={member} />
                 ))}
               </div>
-            </motion.section>
+            </InfoCard>
           )}
         </div>
       </div>
